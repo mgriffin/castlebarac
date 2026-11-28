@@ -1,15 +1,42 @@
 #!/usr/bin/env bash
+#
+# Deploys a commit to the server: origin/main unless you name another ref,
+# e.g. bin/deploy origin/some-branch. It has to be pushed to GitHub and have
+# passed CI (SKIP_CI=1 skips that check).
+#
+# The server gets the committed files only, in a new release directory, and
+# runs that release's bin/release to install and switch to it.
 
-set -eou pipefail
+# Paths in the ssh commands are meant to expand here, before they go to the server
+# shellcheck disable=SC2029
 
-if [[ $# -eq 0 ]] ; then
-  DIR=$(date "+%Y%m%dT%H%M")
-else
-  DIR=$1
+set -euo pipefail
+
+SERVER=castlebarac
+REF=${1:-origin/main}
+
+git fetch --quiet origin
+SHA=$(git rev-parse --verify --quiet "$REF^{commit}") || { echo "Can't find $REF" >&2; exit 1; }
+SHORT=$(git rev-parse --short "$SHA")
+
+if [[ -z $(git branch --remotes --contains "$SHA") ]]; then
+  echo "$SHORT isn't on GitHub. Push it first." >&2
+  exit 1
 fi
 
-RELEASE="/var/castlebarac/releases/$DIR"
+if [[ -z ${SKIP_CI:-} ]]; then
+  checks=$(gh run list --commit "$SHA" --event push --json name,conclusion \
+    --jq '[.[] | select(.name == "Test" or .name == "Rubocop")] | map("\(.name):\(.conclusion)") | join(" ")')
+  if [[ $checks != *"Test:success"* || $checks != *"Rubocop:success"* ]]; then
+    echo "CI hasn't passed on $SHORT (${checks:-no runs yet}). Wait for it, or use SKIP_CI=1." >&2
+    exit 1
+  fi
+fi
 
-ssh castlebarac "mkdir -p $RELEASE"
-git archive HEAD | ssh castlebarac "tar -xf - -C $RELEASE"
-ssh castlebarac "/var/castlebarac/bin/release $RELEASE"
+# Timestamps first, so the server can sort releases from oldest to newest
+RELEASE="/var/castlebarac/releases/$(date "+%Y%m%dT%H%M")-$SHORT"
+
+echo "Deploying $(git log -1 --format='%h %s' "$SHA") to $RELEASE"
+git archive --add-virtual-file="REVISION:$SHA" "$SHA" |
+  ssh "$SERVER" "mkdir -p '$RELEASE' && tar -xf - -C '$RELEASE'"
+ssh "$SERVER" "'$RELEASE/bin/release' '$RELEASE'"

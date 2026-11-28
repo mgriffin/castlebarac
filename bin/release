@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+#
+# Runs on the server, from the release bin/deploy has just copied there:
+# installs it, migrates, switches to it and restarts, then removes old
+# releases.
+
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+  echo "Usage: bin/release /var/castlebarac/releases/<release>" >&2
+  exit 1
+fi
+
+APP=/var/castlebarac
+RELEASE=$1
+KEEP=5
+
+# The database and uploads live outside the releases
+rm -rf "$RELEASE/storage"
+ln -s "$APP/shared/storage" "$RELEASE/storage"
+[[ -L $RELEASE/config/master.key ]] || ln -s "$APP/shared/master.key" "$RELEASE/config/master.key"
+
+export GEM_HOME="$HOME/.gem"
+export RAILS_ENV=production
+
+cd "$RELEASE"
+
+# Only the production gems, exactly as locked. --local keeps these settings
+# with the release, so the app uses them when it runs too.
+bundle34 config set --local without "development test"
+bundle34 config set --local frozen true
+bundle34 install --quiet
+
+yarn install --frozen-lockfile --silent
+bin/rails assets:precompile
+# Only needed to build the assets
+rm -rf node_modules
+
+bin/rails db:prepare
+
+ln -sfh "$RELEASE" "$APP/current"
+doas /usr/sbin/rcctl restart castlebarac
+
+# Keep the newest few releases to roll back to. Never removes the live one.
+live=$(basename "$(readlink "$APP/current")")
+# Release names are timestamps, so sorting them is safe
+# shellcheck disable=SC2012
+ls -1 "$APP/releases" | sort -r | tail -n +$((KEEP + 1)) | while read -r old; do
+  [[ $old == "$live" ]] && continue
+  echo "Removing old release $old"
+  rm -rf "${APP:?}/releases/$old"
+done
