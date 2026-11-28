@@ -22,8 +22,18 @@ export GEM_HOME="$HOME/.gem"
 export RAILS_ENV=production
 
 cd "$RELEASE"
-bundle34 install
+
+# Only the production gems, exactly as locked. --local keeps these settings
+# with the release, so the app uses them when it runs too.
+bundle34 config set --local without "development test"
+bundle34 config set --local frozen true
+bundle34 install --quiet
+
+yarn install --frozen-lockfile --silent
 bin/rails assets:precompile
+# Only needed to build the assets
+rm -rf node_modules
+
 bin/rails db:prepare
 
 ln -sfh "$RELEASE" "$APP/current"
