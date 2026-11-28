@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
 # Runs on the server, from the release bin/deploy has just copied there:
-# installs it, migrates, switches to it and restarts.
+# installs it, migrates, switches to it and restarts, then removes old
+# releases.
 
 set -euo pipefail
 
@@ -12,6 +13,7 @@ fi
 
 APP=/var/castlebarac
 RELEASE=$1
+KEEP=5
 
 # The database and uploads live outside the releases
 rm -rf "$RELEASE/storage"
@@ -38,3 +40,13 @@ bin/rails db:prepare
 
 ln -sfh "$RELEASE" "$APP/current"
 doas /usr/sbin/rcctl restart castlebarac
+
+# Keep the newest few releases to roll back to. Never removes the live one.
+live=$(basename "$(readlink "$APP/current")")
+# Release names are timestamps, so sorting them is safe
+# shellcheck disable=SC2012
+ls -1 "$APP/releases" | sort -r | tail -n +$((KEEP + 1)) | while read -r old; do
+  [[ $old == "$live" ]] && continue
+  echo "Removing old release $old"
+  rm -rf "${APP:?}/releases/$old"
+done
