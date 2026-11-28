@@ -4,6 +4,7 @@
     <%= link_to "Add an event", new_event_path %>
   <%- end %>
   <h2>Upcoming Events</h2>
+  <p><%= link_to "Add these events to your calendar", calendar_url(protocol: "webcal") %></p>
   <%- if @future_events.empty? %>
     <p>There's nothing planned</p>
   <%- else %>
