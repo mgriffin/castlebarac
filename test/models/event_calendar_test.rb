@@ -3,8 +3,8 @@
 require "test_helper"
 
 class EventCalendarTest < ActiveSupport::TestCase
-  def ics(*events)
-    EventCalendar.new(events, host: "castlebarac.ie") { "https://castlebarac.ie/events/#{it.url}" }.to_ics
+  def ics(event)
+    EventCalendar.new([event], host: "castlebarac.ie") { "https://castlebarac.ie/events/#{it.url}" }.to_ics
   end
 
   test "lists each event with its start time as entered" do
@@ -15,7 +15,6 @@ class EventCalendarTest < ActiveSupport::TestCase
       BEGIN:VCALENDAR
       VERSION:2.0
       PRODID:-//Castlebar A.C.//Events//EN
-      CALSCALE:GREGORIAN
       X-WR-CALNAME:Castlebar A.C. events
       X-WR-TIMEZONE:Europe/Dublin
       BEGIN:VEVENT

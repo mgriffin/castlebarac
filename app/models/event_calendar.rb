@@ -20,7 +20,6 @@ class EventCalendar
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
       "PRODID:-//Castlebar A.C.//Events//EN",
-      "CALSCALE:GREGORIAN",
       "X-WR-CALNAME:Castlebar A.C. events",
       "X-WR-TIMEZONE:Europe/Dublin",
       *@events.flat_map { event_lines(it) },
