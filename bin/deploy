@@ -12,4 +12,4 @@ RELEASE="/var/castlebarac/releases/$DIR"
 
 ssh castlebarac "mkdir -p $RELEASE"
 git archive HEAD | ssh castlebarac "tar -xf - -C $RELEASE"
-ssh castlebarac "/var/castlebarac/bin/release $RELEASE"
+ssh castlebarac "$RELEASE/bin/release $RELEASE"

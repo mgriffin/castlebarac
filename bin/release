@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+#
+# Runs on the server, from the release bin/deploy has just copied there:
+# installs it, migrates, switches to it and restarts.
+
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+  echo "Usage: bin/release /var/castlebarac/releases/<release>" >&2
+  exit 1
+fi
+
+APP=/var/castlebarac
+RELEASE=$1
+
+# The database and uploads live outside the releases
+rm -rf "$RELEASE/storage"
+ln -s "$APP/shared/storage" "$RELEASE/storage"
+[[ -L $RELEASE/config/master.key ]] || ln -s "$APP/shared/master.key" "$RELEASE/config/master.key"
+
+export GEM_HOME="$HOME/.gem"
+export RAILS_ENV=production
+
+cd "$RELEASE"
+bundle34 install
+bin/rails assets:precompile
+bin/rails db:prepare
+
+ln -sfh "$RELEASE" "$APP/current"
+doas /usr/sbin/rcctl restart castlebarac
