@@ -22,7 +22,7 @@
   </article>
   <%- @posts.each do |post| %>
     <article class="news-card">
-      <time class="news-card__date" datetime="<%= post.created_at.to_date.iso8601 %>"><%= post.created_at.strftime("%b %-d, %Y") %></time>
+      <time class="news-card__date" datetime="<%= post.created_at.to_date.iso8601 %>"><%= l post.created_at.to_date, format: :day_month_year %></time>
       <h2 class="news-card__title"><%= link_to post.title, post_path(post) %></h2>
       <p class="news-card__text"><%= post.content.to_plain_text.truncate(150) %></p>
       <footer class="news-card__footer">
