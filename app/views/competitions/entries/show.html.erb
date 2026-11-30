@@ -66,7 +66,7 @@
       <%- if @entry.persisted? && amount_due.positive? %>
         <%= button_to "Pay #{euros amount_due} and finish",
                       competition_entry_payment_path(@competition),
-                      class: "btn btn-success", form: { data: { turbo: false } } %>
+                      class: "btn btn-primary", form: { data: { turbo: false } } %>
       <%- end %>
       <%= link_to lines_by_person.empty? ? "Add an athlete" : "Add another athlete",
                   new_competition_entry_athlete_path(@competition), class: "btn btn-outline-primary" %>

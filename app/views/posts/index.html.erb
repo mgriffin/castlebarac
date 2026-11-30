@@ -3,7 +3,7 @@
   <header class="news-header">
     <h2>News</h2>
     <%- if policy(Post.new).new? %>
-      <%= link_to "Add a post", new_post_path, class: "btn btn-sm" %>
+      <%= link_to "Add a post", new_post_path, class: "btn btn-sm btn-primary" %>
     <%- end %>
   </header>
   <%- if @posts.empty? %>

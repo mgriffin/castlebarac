@@ -330,6 +330,22 @@ div.impersonate-bar {
     }
   }
 }
+/* Buttons are club green, darkening as they're hovered and pressed */
+.btn-primary {
+  --bs-btn-color: var(--header-text-color);
+  --bs-btn-bg: var(--background-color);
+  --bs-btn-border-color: var(--background-color);
+  --bs-btn-hover-color: var(--header-text-color);
+  --bs-btn-hover-bg: hsl(from var(--background-color) h s calc(l - 8));
+  --bs-btn-hover-border-color: hsl(from var(--background-color) h s calc(l - 8));
+  --bs-btn-focus-shadow-rgb: 60, 125, 54;
+  --bs-btn-active-color: var(--header-text-color);
+  --bs-btn-active-bg: hsl(from var(--background-color) h s calc(l - 12));
+  --bs-btn-active-border-color: hsl(from var(--background-color) h s calc(l - 12));
+  --bs-btn-disabled-color: var(--header-text-color);
+  --bs-btn-disabled-bg: var(--background-color);
+  --bs-btn-disabled-border-color: var(--background-color);
+}
 /* Outlined buttons are club green, filling in when pressed */
 .btn-outline-primary {
   --bs-btn-color: var(--background-color);
@@ -348,37 +364,9 @@ div.impersonate-bar {
 .competition-card {
   border-color: var(--background-color);
 }
-/* Club-green buttons */
-.auth-form,
-.competition-card,
-.news-header,
-.post__comments,
-.profile-banner,
-.results-switch {
-  .btn {
-    --bs-btn-color: var(--header-text-color);
-    --bs-btn-bg: var(--background-color);
-    --bs-btn-border-color: var(--background-color);
-    --bs-btn-hover-color: var(--header-text-color);
-    --bs-btn-hover-bg: hsl(from var(--background-color) h s calc(l - 8));
-    --bs-btn-hover-border-color: hsl(from var(--background-color) h s calc(l - 8));
-    --bs-btn-active-color: var(--header-text-color);
-    --bs-btn-active-bg: hsl(from var(--background-color) h s calc(l - 12));
-    --bs-btn-active-border-color: hsl(from var(--background-color) h s calc(l - 12));
-  }
-}
 /* All results or Castlebar only, on an event page: outlined until pressed */
 .results-switch {
   margin-bottom: 1rem;
-
-  .btn {
-    --bs-btn-color: var(--background-color);
-    --bs-btn-bg: transparent;
-    --bs-btn-hover-color: var(--background-color);
-    --bs-btn-hover-bg: var(--club-tint);
-    --bs-btn-active-bg: var(--background-color);
-    --bs-btn-active-border-color: var(--background-color);
-  }
 }
 /* Asks people who've signed up to tell us their name */
 .profile-banner {
