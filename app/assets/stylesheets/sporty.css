@@ -352,6 +352,7 @@ div.impersonate-bar {
 .auth-form,
 .competition-card,
 .news-header,
+.post__comments,
 .profile-banner,
 .results-switch {
   .btn {
@@ -840,4 +841,75 @@ abbr.person-results__pb {
   display: block;
   font-size: 0.85rem;
   color: #495057;
+}
+
+/* A news post: a narrow column that's easy to read */
+.post {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+.post__nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+}
+.post__date {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--background-color);
+}
+.post__title {
+  margin: 0.4rem 0 1rem;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    margin-top: 1rem;
+    border-top: 2px solid var(--background-color);
+  }
+}
+.post__body {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #343a40;
+
+  img {
+    height: auto;
+    border-radius: 8px;
+  }
+}
+.post__comments {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-color);
+}
+.comments__heading {
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.comment {
+  margin-bottom: 0.6rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background-color: var(--club-tint);
+}
+.comment__meta {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--muted-text-color);
+}
+.post__comments form {
+  margin-top: 1rem;
+}
+.comment__body:last-of-type {
+  margin-bottom: 0;
 }
