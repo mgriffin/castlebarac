@@ -1,12 +1,20 @@
-<article class="content">
-  <%- if policy(@post).update? %>
-    <%= link_to "Update post", edit_post_path %>
-  <%- end %>
-  <h1><%= @post.title %></h1>
-  <div class="subtle"><%= @post.created_at.strftime("%b %-d, %Y") %></div>
-  <%= @post.content %>
+<%- content_for :title, @post.title %>
+<article class="content post">
+  <nav class="post__nav">
+    <%= link_to "← All news", posts_path %>
+    <%- if policy(@post).update? %>
+      <%= link_to "Edit post", edit_post_path(@post), class: "btn btn-sm btn-outline-primary" %>
+    <%- end %>
+  </nav>
+  <time class="post__date" datetime="<%= @post.created_at.to_date.iso8601 %>"><%= @post.created_at.strftime("%A, %-d %B %Y") %></time>
+  <h1 class="post__title"><%= @post.title %></h1>
+  <div class="post__body">
+    <%= @post.content %>
+  </div>
   <%- if policy(@post.comments).index? %>
-    <%= render partial: "comments/comments", locals: {commentable: @post} %>
-    <%= render partial: "comments/form", locals: {commentable: @post} %>
+    <section class="post__comments">
+      <%= render partial: "comments/comments", locals: {commentable: @post} %>
+      <%= render partial: "comments/form", locals: {commentable: @post} %>
+    </section>
   <%- end %>
 </article>

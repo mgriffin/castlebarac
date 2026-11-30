@@ -1,7 +1,8 @@
-<h3><%= pluralize(commentable.comments.count, "comment")%></h3>
-<%- commentable.comments.each do |comment| %>
+<%- comments = commentable.comments.includes(user: :person).order(:created_at) %>
+<h2 class="comments__heading"><%= pluralize(comments.size, "comment") %></h2>
+<%- comments.each do |comment| %>
   <div class="comment">
-    <%= comment.body %>
-    <div class="subtle"><%= time_ago_in_words(comment.created_at) %> ago by <%= comment.user.name %></div>
+    <%= simple_format(comment.body, class: "comment__body") %>
+    <div class="comment__meta"><%= [comment.user.name, "#{time_ago_in_words(comment.created_at)} ago"].compact_blank.join(" · ") %></div>
   </div>
 <%- end %>
