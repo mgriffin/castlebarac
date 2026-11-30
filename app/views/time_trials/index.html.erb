@@ -1,3 +1,4 @@
+<%- content_for :title, "Time trials" %>
 <div class="content">
   <%- if policy(TimeTrial.new).new? %>
     <%= link_to "Add a time trial", new_time_trial_path %>
