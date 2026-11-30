@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   resources :mailing_lists, only: :index
 
   get "rss", to: "feeds#rss", defaults: { format: "xml" }
+  get "events.ics", to: "feeds#calendar", as: :calendar, format: false
 
   resource :profile, only: %i[show new create edit update] do
     resource :claim, only: :destroy, module: :profiles

@@ -9,4 +9,12 @@ class FeedsController < ApplicationController
 
     render template: "feeds/rss", content_type: "application/rss"
   end
+
+  # Events from the last year on, for calendar apps to subscribe to
+  def calendar
+    events = Event.where(start_time: 1.year.ago..).order(:start_time)
+    calendar = EventCalendar.new(events, host: request.host) { event_url(it) }
+
+    render plain: calendar.to_ics, content_type: "text/calendar"
+  end
 end
