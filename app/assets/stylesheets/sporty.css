@@ -349,6 +349,7 @@ div.impersonate-bar {
   border-color: var(--background-color);
 }
 /* Club-green buttons */
+.auth-form,
 .competition-card,
 .profile-banner,
 .results-switch {
@@ -715,4 +716,65 @@ abbr.person-results__pb {
   flex: none;
   font-weight: 600;
   text-decoration: none;
+}
+
+/* Log in and register */
+.auth-panel {
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--rule-color);
+  border-radius: 8px;
+
+  h2 {
+    margin-bottom: 0.25rem;
+  }
+}
+.auth-panel--new {
+  border-color: transparent;
+  background-color: var(--club-tint);
+}
+.auth-panel__lead,
+.auth-panel__hint {
+  color: var(--muted-text-color);
+}
+.auth-panel__lead {
+  margin-bottom: 1rem;
+}
+.auth-panel__hint {
+  font-size: 0.875rem;
+}
+.auth-panel__options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.auth-ticks {
+  margin-bottom: 1.25rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding: 0.2rem 0 0.2rem 1.5rem;
+
+    &::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--background-color);
+      font-weight: 700;
+    }
+  }
+}
+.auth-note {
+  margin: 1rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--background-color);
+  border-radius: 4px;
+  background-color: var(--main-bg-color);
+  font-size: 0.875rem;
+}
+.auth-form .auth-note {
+  background-color: var(--club-tint);
 }
