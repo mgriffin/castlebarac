@@ -5,7 +5,7 @@ class SiteController < ApplicationController
   skip_after_action :verify_authorized
 
   def index
-    @posts = Post.order(created_at: :desc).limit(5)
+    @posts = Post.includes(:rich_text_content, :comments).order(created_at: :desc).limit(5)
     @events = Event.where(start_time: Time.zone.now..).order(:start_time).limit(5)
     @competitions = if Castlebarac.competition_entries?(current_user)
                       Competition.accepting_entries.order(:entries_close_at)

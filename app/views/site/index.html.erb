@@ -21,15 +21,14 @@
     </div>
   </article>
   <%- @posts.each do |post| %>
-    <article class="card mb-3">
-      <div class="card-body">
-        <h2 class="card-title"><%= link_to post.title, post_path(post) %></h2>
-        <div class="card-subtitle mb-2 text-body-tertiary"><%= post.created_at.strftime("%b %-d, %Y") %></div>
-        <span class="card-text">
-          <%= post.content.to_plain_text.truncate(150) %>
-          <br /><%= link_to "Read more", post_path(post) %>
-        </span>
-      </div>
+    <article class="news-card">
+      <time class="news-card__date" datetime="<%= post.created_at.to_date.iso8601 %>"><%= post.created_at.strftime("%b %-d, %Y") %></time>
+      <h2 class="news-card__title"><%= link_to post.title, post_path(post) %></h2>
+      <p class="news-card__text"><%= post.content.to_plain_text.truncate(150) %></p>
+      <footer class="news-card__footer">
+        <span class="news-card__comments"><%= news_comment_count(post) %></span>
+        <%= link_to "Read more →", post_path(post), class: "news-card__more" %>
+      </footer>
     </article>
   <%- end %>
   <%= link_to "Older news >>", posts_path %>
