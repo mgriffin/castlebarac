@@ -5,7 +5,7 @@ class PostsController < ApplicationController
 
   def index
     authorize Post
-    @posts = Post.order(created_at: :desc).group_by { |p| p.created_at.beginning_of_month }
+    @posts = Post.includes(:rich_text_content).order(created_at: :desc).group_by { |p| p.created_at.beginning_of_month }
   end
 
   def show; end

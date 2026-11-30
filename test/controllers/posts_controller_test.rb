@@ -98,4 +98,21 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     get posts_url
     assert_select "a[href='#{new_post_path}']"
   end
+
+  test "lists posts by month with a date tile and the start of each one" do
+    posts(:one).update!(content: "Great day out in Westport", created_at: Time.zone.local(2026, 11, 28, 10))
+
+    get posts_url
+
+    assert_select ".news-month" do
+      assert_select ".news-month__heading", /November 2026/
+      assert_select ".news-month__count", "1 post"
+      assert_select "a.news-item[href=?]", post_path(posts(:one)) do
+        assert_select ".date-tile__month", "Nov"
+        assert_select ".date-tile__day", "28"
+        assert_select ".news-item__title", posts(:one).title
+        assert_select ".news-item__text", "Great day out in Westport"
+      end
+    end
+  end
 end
