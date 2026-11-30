@@ -1,32 +1,40 @@
 <%- content_for :title, "Register" %>
 <section class="content">
-<h2>Sign up</h2>
+  <div class="row auth-page">
+    <div class="col-md-8 col-lg-6 mx-auto">
+      <div class="auth-panel auth-form">
+        <h2>Create an account</h2>
+        <p class="auth-panel__lead">Already have one? <%= link_to "Log in", new_session_path(resource_name) %>.</p>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <div class="mb-3">
-    <%= render FormLabelComponent.new(form: f, field: "email") %>
-    <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
+        <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+          <div class="mb-3">
+            <%= render FormLabelComponent.new(form: f, field: "username", label: "Your name") %>
+            <%= f.text_field :username, required: true, autofocus: true, autocomplete: "name", placeholder: "Full name", class: "form-control" %>
+          </div>
+
+          <div class="mb-3">
+            <%= render FormLabelComponent.new(form: f, field: "email", label: "Email address") %>
+            <%= f.email_field :email, required: true, autocomplete: "email", placeholder: "person@example.com", class: "form-control" %>
+          </div>
+
+          <div class="mb-3">
+            <%= render FormLabelComponent.new(form: f, field: "password") %>
+            <% if @minimum_password_length %>
+              <span class="auth-panel__hint">(<%= @minimum_password_length %> characters minimum)</span>
+            <% end %>
+            <%= f.password_field :password, required: true, autocomplete: "new-password", class: "form-control" %>
+          </div>
+
+          <div class="mb-3">
+            <%= render FormLabelComponent.new(form: f, field: "password_confirmation", label: "Confirm password") %>
+            <%= f.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "form-control" %>
+          </div>
+
+          <%= f.submit "Create account", class: "btn btn-primary w-100" %>
+        <% end %>
+
+        <p class="auth-note">An account doesn't make you a member of the club. A committee member checks new accounts first.</p>
+      </div>
+    </div>
   </div>
-
-  <div class="mb-3">
-    <%= render FormLabelComponent.new(form: f, field: "username") %>
-    <%= f.text_field :username, autocomplete: "username", placeholder: "Your name", class: "form-control" %>
-  </div>
-
-  <div class="mb-3">
-    <%= render FormLabelComponent.new(form: f, field: "password") %>
-    <% if @minimum_password_length %>
-      <em>(<%= @minimum_password_length %> characters minimum)</em>
-    <% end %>
-    <%= f.password_field :password, autocomplete: "new-password", class: "form-control" %>
-  </div>
-
-  <div class="mb-3">
-    <%= render FormLabelComponent.new(form: f, field: "password_confirmation") %>
-    <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %>
-  </div>
-
-  <%= f.submit "Sign up", class: "btn btn-primary" %>
-<% end %>
-
 </section>

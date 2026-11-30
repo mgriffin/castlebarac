@@ -29,14 +29,15 @@ class LoggedOutUserTest < ApplicationSystemTestCase
   test "can register" do
     visit root_url
     click_on "Log in"
-    click_link_or_button "Register"
+    click_link_or_button "Create an account"
     ensure_turbo_frames_are_complete
 
     within("#new_user") do
-      fill_in "Email", with: "coyote@acme.fake"
+      fill_in "Your name", with: "Wile E. Coyote"
+      fill_in "Email address", with: "coyote@acme.fake"
       fill_in "Password", with: "carrots"
-      fill_in "Password confirmation", with: "carrots"
-      click_link_or_button "Sign up"
+      fill_in "Confirm password", with: "carrots"
+      click_link_or_button "Create account"
     end
 
     assert_selector "div", text: "You have signed up successfully"

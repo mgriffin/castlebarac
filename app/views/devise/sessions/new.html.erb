@@ -1,36 +1,49 @@
-<%- content_for :title, "Login" %>
+<%- content_for :title, "Log in" %>
 <section class="content">
-  <p>Registering on this site will not make you a member of the club, but it will allow you to see extra information like:</p>
-  <ul>
-    <li>race results</li>
-    <li>coaching resources</li>
-    <li>comments on news stories</li>
-    <li>and more</li>
-  </ul>
-  <p>Any new accounts will be restricted until they're verified by a committee member</p>
-  <div class="modal-form">
-    <h2>Members login</h2>
-    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-      <div class="mb-3">
-        <%= render FormLabelComponent.new(form: f, field: "email", label: "Email Address") %>
-        <%= f.email_field :email, required: true, autocomplete: "email", placeholder: "person@example.com", class: "form-control" %>
+  <div class="row g-4 auth-page">
+    <div class="col-md-6">
+      <div class="auth-panel auth-form">
+        <h2>Log in</h2>
+        <p class="auth-panel__lead">Welcome back.</p>
+        <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+          <div class="mb-3">
+            <%= render FormLabelComponent.new(form: f, field: "email", label: "Email address") %>
+            <%= f.email_field :email, required: true, autofocus: true, autocomplete: "email", placeholder: "person@example.com", class: "form-control" %>
+          </div>
+
+          <div class="mb-3">
+            <%= render FormLabelComponent.new(form: f, field: "password") %>
+            <%= f.password_field :password, required: true, autocomplete: "current-password", class: "form-control" %>
+          </div>
+
+          <div class="auth-panel__options mb-3">
+            <% if devise_mapping.rememberable? %>
+              <div class="form-check">
+                <%= f.check_box :remember_me, class: "form-check-input" %>
+                <%= f.label :remember_me, class: "form-check-label" %>
+              </div>
+            <% end %>
+            <%= link_to "Forgot your password?", new_user_password_path %>
+          </div>
+
+          <%= f.submit "Log in", class: "btn btn-primary w-100" %>
+        <% end %>
       </div>
+    </div>
 
-      <div class="mb-3">
-        <%= render FormLabelComponent.new(form: f, field: "password") %>
-        <%= f.password_field :password, required: true, autocomplete: "current-password", class: "form-control" %>
+    <div class="col-md-6">
+      <div class="auth-panel auth-panel--new">
+        <h2>New here?</h2>
+        <p class="auth-panel__lead">A free account lets you see:</p>
+        <ul class="auth-ticks">
+          <li>Race results</li>
+          <li>Coaching resources</li>
+          <li>Comments on news stories</li>
+          <li>And more</li>
+        </ul>
+        <%= link_to "Create an account", new_registration_path(resource_name), class: "btn btn-outline-primary w-100" %>
+        <p class="auth-note">An account doesn't make you a member of the club. A committee member checks new accounts first.</p>
       </div>
-
-      <% if devise_mapping.rememberable? %>
-        <div class="mb-3">
-          <%= f.check_box :remember_me, class: "form-check-input" %>
-          <%= f.label :remember_me, class: "form-check-label" %>
-        </div>
-      <% end %>
-
-      <%= f.submit "Log in", class: "btn btn-primary" %>
-    <% end %>
-    <p><%= link_to "Forgot your password?", new_user_password_path %></p>
-    <p>Don't have an account yet? <%= link_to "Register", new_registration_path(resource_name) %> for one now.</p>
+    </div>
   </div>
 </section>
