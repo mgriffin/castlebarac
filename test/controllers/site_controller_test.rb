@@ -66,7 +66,7 @@ class SiteControllerTest < ActionDispatch::IntegrationTest
     get root_url
 
     assert_select ".news-card" do
-      assert_select ".news-card__date[datetime=?]", "2026-11-28", "Nov 28, 2026"
+      assert_select ".news-card__date[datetime=?]", "2026-11-28", "28 Nov 2026"
       assert_select ".news-card__title a[href=?]", post_path(post), post.title
       assert_select ".news-card__text", "Great day out in Westport"
       assert_select "a.news-card__more[href=?]", post_path(post)
