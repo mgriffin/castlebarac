@@ -351,6 +351,7 @@ div.impersonate-bar {
 /* Club-green buttons */
 .auth-form,
 .competition-card,
+.news-header,
 .profile-banner,
 .results-switch {
   .btn {
@@ -777,4 +778,66 @@ abbr.person-results__pb {
 }
 .auth-form .auth-note {
   background-color: var(--club-tint);
+}
+
+/* The news archive: posts by month, each with a date tile */
+.news-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+  }
+}
+.news-month {
+  margin-bottom: 1.5rem;
+}
+.news-month__heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--background-color);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.news-month__count {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted-text-color);
+}
+.news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    border-top: 1px solid var(--rule-color);
+  }
+}
+.main a.news-item {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  color: var(--main-text-color);
+  text-decoration: none;
+
+  &:hover .news-item__title {
+    color: var(--background-color);
+    text-decoration: underline;
+  }
+}
+.news-item__title {
+  display: block;
+  font-weight: 700;
+}
+.news-item__text {
+  display: block;
+  font-size: 0.85rem;
+  color: #495057;
 }
