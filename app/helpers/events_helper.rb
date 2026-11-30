@@ -10,6 +10,15 @@ module EventsHelper
     time.strftime("%A, %-l:%M%P")
   end
 
+  # e.g. "Monday 23 November 2026 at 11:00am", or just the day for an event
+  # without a time
+  def event_date(event)
+    time = event.start_time
+    return time.strftime("%A %-d %B %Y") if time.seconds_since_midnight.zero?
+
+    time.strftime("%A %-d %B %Y at %-l:%M%P")
+  end
+
   # A small calendar page showing the month and day
   def date_tile(time, large: false)
     tag.time(class: class_names("date-tile", "date-tile--large": large), datetime: time.to_date.iso8601) do

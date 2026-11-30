@@ -903,3 +903,13 @@ abbr.person-results__pb {
 .comment__body:last-of-type {
   margin-bottom: 0;
 }
+
+/* The events list: what's coming up, then past events */
+.events-section {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+.event-description {
+  margin-bottom: 1rem;
+}

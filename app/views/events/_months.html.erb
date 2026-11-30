@@ -1,0 +1,21 @@
+<%- events_by_month.each do |month, events| %>
+  <section class="month-group">
+    <h4 class="month-group__heading">
+      <%= month.strftime("%B %Y") %>
+      <span class="month-group__count"><%= pluralize(events.size, "event") %></span>
+    </h4>
+    <ul class="dated-list">
+      <%- events.each do |event| %>
+        <li>
+          <%= link_to event_path(event), class: "dated-item" do %>
+            <%= date_tile(event.start_time) %>
+            <span>
+              <span class="dated-item__title"><%= event.title %></span>
+              <span class="dated-item__text"><%= event_when(event) %></span>
+            </span>
+          <%- end %>
+        </li>
+      <%- end %>
+    </ul>
+  </section>
+<%- end %>

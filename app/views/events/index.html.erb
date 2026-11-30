@@ -1,41 +1,23 @@
 <%- content_for :title, "Events" %>
-<div class="content event-list">
-  <%- if policy(Event.new).new? %>
-    <%= link_to "Add an event", new_event_path %>
-  <%- end %>
-  <h2>Upcoming Events</h2>
+<div class="content">
+  <header class="page-header">
+    <h2>Events</h2>
+    <%- if policy(Event.new).new? %>
+      <%= link_to "Add an event", new_event_path, class: "btn btn-sm btn-primary" %>
+    <%- end %>
+  </header>
+
+  <h3 class="events-section">Coming up</h3>
   <%- if @future_events.empty? %>
     <p>There's nothing planned</p>
   <%- else %>
-    <%- @future_events.each do |month, events| %>
-      <h3><%= month.strftime("%B %Y") %></h3>
-      <ul>
-      <%- events.each do |event| %>
-          <li class="event">
-            <span><%= inline_svg_tag "calendar.svg" %><%= event.start_time.strftime("%a %e, %l:%M%P") %></span>
-            <%= link_to event.title, event_path(event) %>
-          </li>
-      <%- end %>
-      </ul>
-    <%- end %>
+    <%= render "months", events_by_month: @future_events %>
   <%- end %>
 
-  <hr />
-  <h2>Past Events</h2>
+  <h3 class="events-section">Past events</h3>
   <%- if @past_events.empty? %>
     <p>There are no events</p>
   <%- else %>
-    <%- @past_events.each do |month, events| %>
-      <h3><%= month.strftime("%B %Y") %></h3>
-      <ul class="list-group">
-      <%- events.each do |event| %>
-          <li class="event list-group-item d-flex align-items-center">
-            <%= inline_svg_tag "calendar.svg", class: "me-2" %>
-            <span class="me-2 text-body-tertiary"><%= event.start_time.strftime("%a %e, %l:%M%P") %></span>
-            <%= link_to event.title, event_path(event) %>
-          </li>
-      <%- end %>
-      </ul>
-    <%- end %>
-  <% end %>
+    <%= render "months", events_by_month: @past_events %>
+  <%- end %>
 </div>
