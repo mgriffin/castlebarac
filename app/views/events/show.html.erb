@@ -31,7 +31,7 @@
       <div class="results-switch btn-group btn-group-sm" role="group" aria-label="Which results to show"
            data-results-filter-target="switch" hidden>
         <%- [["All results", false], ["Castlebar only", true]].each do |label, club_only| %>
-          <button type="button" class="<%= class_names("btn", active: !club_only) %>" aria-pressed="<%= !club_only %>"
+          <button type="button" class="<%= class_names("btn btn-outline-primary", active: !club_only) %>" aria-pressed="<%= !club_only %>"
                   data-results-filter-club-only-param="<%= club_only %>"
                   data-results-filter-target="button"
                   data-action="results-filter#show"><%= label %></button>
