@@ -668,3 +668,51 @@ abbr.person-results__pb {
   border: 1px solid var(--bs-warning-border-subtle);
   border-radius: var(--bs-border-radius);
 }
+
+/* A news post on the home page, with a club-green edge */
+.news-card {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule-color);
+  border-left: 4px solid var(--background-color);
+  border-radius: 8px;
+}
+.news-card__date {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--background-color);
+}
+.news-card__title {
+  margin: 0.25rem 0 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.main .news-card__title a {
+  color: var(--main-text-color);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--background-color);
+  }
+}
+.news-card__text {
+  margin-bottom: 0.6rem;
+  color: #495057;
+}
+.news-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule-color);
+  font-size: 0.8rem;
+  color: var(--muted-text-color);
+}
+.main a.news-card__more {
+  flex: none;
+  font-weight: 600;
+  text-decoration: none;
+}

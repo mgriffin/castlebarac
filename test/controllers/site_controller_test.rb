@@ -3,6 +3,8 @@
 require "test_helper"
 
 class SiteControllerTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
   test "should get index" do
     get root_url
     assert_response :success
@@ -55,5 +57,30 @@ class SiteControllerTest < ActionDispatch::IntegrationTest
 
     assert_select ".upcoming-events", count: 0
     assert_select "p", "There are no events coming up"
+  end
+
+  test "shows news posts with their date and a link to read more" do
+    post = posts(:one)
+    post.update!(content: "Great day out in Westport", created_at: Time.zone.local(2026, 11, 28, 10))
+
+    get root_url
+
+    assert_select ".news-card" do
+      assert_select ".news-card__date[datetime=?]", "2026-11-28", "Nov 28, 2026"
+      assert_select ".news-card__title a[href=?]", post_path(post), post.title
+      assert_select ".news-card__text", "Great day out in Westport"
+      assert_select "a.news-card__more[href=?]", post_path(post)
+    end
+  end
+
+  test "only counts a post's comments for people who can see them" do
+    posts(:one).comments.create!(user: users(:gabby), body: "Well done all")
+
+    get root_url
+    assert_select ".news-card__comments", ""
+
+    sign_in users(:gabby)
+    get root_url
+    assert_select ".news-card__comments", "1 comment"
   end
 end
