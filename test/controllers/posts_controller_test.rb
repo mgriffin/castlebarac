@@ -104,14 +104,14 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
 
     get posts_url
 
-    assert_select ".news-month" do
-      assert_select ".news-month__heading", /November 2026/
-      assert_select ".news-month__count", "1 post"
-      assert_select "a.news-item[href=?]", post_path(posts(:one)) do
+    assert_select ".month-group" do
+      assert_select ".month-group__heading", /November 2026/
+      assert_select ".month-group__count", "1 post"
+      assert_select "a.dated-item[href=?]", post_path(posts(:one)) do
         assert_select ".date-tile__month", "Nov"
         assert_select ".date-tile__day", "28"
-        assert_select ".news-item__title", posts(:one).title
-        assert_select ".news-item__text", "Great day out in Westport"
+        assert_select ".dated-item__title", posts(:one).title
+        assert_select ".dated-item__text", "Great day out in Westport"
       end
     end
   end
