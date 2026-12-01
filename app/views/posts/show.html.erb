@@ -1,6 +1,6 @@
 <%- content_for :title, @post.title %>
 <article class="content post">
-  <nav class="post__nav">
+  <nav class="page-nav">
     <%= link_to "← All news", posts_path %>
     <%- if policy(@post).update? %>
       <%= link_to "Edit post", edit_post_path(@post), class: "btn btn-sm btn-outline-primary" %>

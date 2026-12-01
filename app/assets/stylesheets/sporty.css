@@ -769,8 +769,8 @@ abbr.person-results__pb {
   background-color: var(--club-tint);
 }
 
-/* The news archive: posts by month, each with a date tile */
-.news-header {
+/* A page heading with its main action beside it */
+.page-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -781,10 +781,11 @@ abbr.person-results__pb {
     margin: 0;
   }
 }
-.news-month {
+/* Lists by month, e.g. news and events, each item with a date tile */
+.month-group {
   margin-bottom: 1.5rem;
 }
-.news-month__heading {
+.month-group__heading {
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
@@ -794,12 +795,12 @@ abbr.person-results__pb {
   font-size: 1.1rem;
   font-weight: 700;
 }
-.news-month__count {
+.month-group__count {
   font-size: 0.8rem;
   font-weight: 400;
   color: var(--muted-text-color);
 }
-.news-list {
+.dated-list {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -808,7 +809,7 @@ abbr.person-results__pb {
     border-top: 1px solid var(--rule-color);
   }
 }
-.main a.news-item {
+.main a.dated-item {
   display: flex;
   gap: 0.8rem;
   align-items: center;
@@ -816,16 +817,16 @@ abbr.person-results__pb {
   color: var(--main-text-color);
   text-decoration: none;
 
-  &:hover .news-item__title {
+  &:hover .dated-item__title {
     color: var(--background-color);
     text-decoration: underline;
   }
 }
-.news-item__title {
+.dated-item__title {
   display: block;
   font-weight: 700;
 }
-.news-item__text {
+.dated-item__text {
   display: block;
   font-size: 0.85rem;
   color: #495057;
@@ -836,7 +837,8 @@ abbr.person-results__pb {
   max-width: 42rem;
   margin: 0 auto;
 }
-.post__nav {
+/* A link back, and an edit button for those who can, above a post or event */
+.page-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -900,4 +902,14 @@ abbr.person-results__pb {
 }
 .comment__body:last-of-type {
   margin-bottom: 0;
+}
+
+/* The events list: what's coming up, then past events */
+.events-section {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+.event-description {
+  margin-bottom: 1rem;
 }

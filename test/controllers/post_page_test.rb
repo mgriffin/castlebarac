@@ -12,7 +12,7 @@ class PostPageTest < ActionDispatch::IntegrationTest
     get post_url(posts(:one))
 
     assert_select "title", "Castlebar A.C. - #{posts(:one).title}"
-    assert_select ".post__nav a[href=?]", posts_path, "← All news"
+    assert_select ".page-nav a[href=?]", posts_path, "← All news"
     assert_select ".post__date[datetime=?]", "2026-11-28", "Saturday, 28 November 2026"
     assert_select "h1.post__title", posts(:one).title
     assert_select ".post__body", /Great day out in Westport/

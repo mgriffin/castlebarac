@@ -1,14 +1,17 @@
 <%- content_for :title, @event.title %>
 <div class="content">
-  <%- if policy(@event).update? %>
-    <%= link_to "Update event", edit_event_path %>
-  <%- end %>
+  <nav class="page-nav">
+    <%= link_to "← All events", events_path %>
+    <%- if policy(@event).update? %>
+      <%= link_to "Edit event", edit_event_path(@event), class: "btn btn-sm btn-outline-primary" %>
+    <%- end %>
+  </nav>
   <header class="event-header">
     <%= date_tile(@event.start_time, large: true) %>
     <div>
       <h2><%= @event.title %></h2>
       <p>
-        <%= @event.start_time.strftime("%A %e %B %Y at %l:%M%P") %>
+        <%= event_date(@event) %>
         <%- if @event.races.any? %>
           · <%= pluralize(@event.races.size, "race") %>
         <%- end %>
@@ -16,7 +19,9 @@
     </div>
   </header>
 
-  <p><%= @event.content %></p>
+  <%- if @event.content.present? %>
+    <div class="event-description"><%= @event.content %></div>
+  <%- end %>
 
   <div data-controller="results-filter" data-results-filter-filtered-class="castlebar-only">
     <%- if @event.races.size > 1 %>

@@ -12,6 +12,14 @@ class EventsHelperTest < ActionView::TestCase
     assert_equal "Monday", event_when(Event.new(start_time: Time.zone.local(2026, 11, 23)))
   end
 
+  test "gives the full date and time of an event, or just the date without a time" do
+    morning = Event.new(start_time: Time.zone.local(2026, 11, 23, 11))
+    no_time = Event.new(start_time: Time.zone.local(2026, 12, 5))
+
+    assert_equal "Monday 23 November 2026 at 11:00am", event_date(morning)
+    assert_equal "Saturday 5 December 2026", event_date(no_time)
+  end
+
   test "draws a date tile" do
     tile = date_tile(Time.zone.local(2026, 5, 16, 10))
 
