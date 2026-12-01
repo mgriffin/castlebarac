@@ -7,6 +7,8 @@ class Event < ApplicationRecord
 
   validates :title, :start_time, presence: true
 
+  scope :with_results, -> { where(id: Race.joins(:results).select(:event_id)) }
+
   # It's made from the title, so isn't worth posting as well
   self.site_activity_ignored_fields += %w[url]
 

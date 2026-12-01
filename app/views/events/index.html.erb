@@ -7,17 +7,21 @@
     <%- end %>
   </header>
 
-  <h3 class="events-section">Coming up</h3>
-  <%- if @future_events.empty? %>
-    <p>There's nothing planned</p>
-  <%- else %>
-    <%= render "months", events_by_month: @future_events %>
+  <%= tag.div class: ("events-upcoming" if @panel) do %>
+    <h3 class="events-section">Coming up</h3>
+    <%- if @future_events.empty? %>
+      <p>There's nothing planned</p>
+    <%- else %>
+      <%= render "months", events_by_month: @future_events, countdown: @panel %>
+    <%- end %>
   <%- end %>
 
-  <h3 class="events-section">Past events</h3>
-  <%- if @past_events.empty? %>
-    <p>There are no events</p>
-  <%- else %>
-    <%= render "months", events_by_month: @past_events %>
+  <%= tag.div class: ("events-past" if @panel) do %>
+    <h3 class="events-section">Past events</h3>
+    <%- if @past_events.empty? %>
+      <p>There are no events</p>
+    <%- else %>
+      <%= render "months", events_by_month: @past_events, with_results: @with_results %>
+    <%- end %>
   <%- end %>
 </div>

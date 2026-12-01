@@ -22,6 +22,32 @@ class EventsPagesTest < ActionDispatch::IntegrationTest
     assert_select ".month-group__count", /1 event/
   end
 
+  test "without the events-panel flag, events coming up have no panel or countdown" do
+    Event.create!(title: "Club handicap", start_time: 3.days.from_now)
+
+    get events_path
+
+    assert_select ".events-upcoming", count: 0
+    assert_select ".events-past", count: 0
+    assert_select ".event-tag--countdown", count: 0
+  end
+
+  test "with the events-panel flag, events coming up are in a panel with a countdown and past results are tagged" do
+    Flipper.enable_actor("events-panel", users(:admin))
+    coming = Event.create!(title: "Club handicap", start_time: 3.days.from_now.change(hour: 11))
+    raced = Event.create!(title: "Mayo Cross Country", start_time: 2.weeks.ago)
+    raced.races.create!(name: "U11 girls").results.create!(name: "Aoife Walsh", position: 1)
+    Event.create!(title: "Coaching workshop", start_time: 3.weeks.ago)
+
+    sign_in users(:admin)
+    get events_path
+
+    assert_select ".events-upcoming a.dated-item[href=?] .event-tag--countdown", event_path(coming), "in 3 days"
+    assert_select ".events-past .event-tag--countdown", count: 0
+    assert_select ".events-past .event-tag", count: 1
+    assert_select ".events-past a.dated-item[href=?] .event-tag", event_path(raced), "Results"
+  end
+
   test "only people who can add events see the button" do
     get events_path
     assert_select "a[href=?]", new_event_path, count: 0

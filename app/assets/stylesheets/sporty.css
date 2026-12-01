@@ -913,3 +913,58 @@ abbr.person-results__pb {
 .event-description {
   margin-bottom: 1rem;
 }
+/* Behind the events-panel flag: what's coming up in a green panel, with a
+   countdown, and past events greyed out, tagged where they have results */
+.events-upcoming {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.1rem 0.25rem;
+  border-radius: 12px;
+  background-color: var(--club-tint);
+
+  .events-section {
+    margin-top: 0;
+    color: var(--background-color);
+  }
+  .month-group__heading {
+    border-bottom-color: hsl(from var(--background-color) h 30% 75%);
+  }
+  .dated-list li + li {
+    border-top-color: hsl(from var(--background-color) h 30% 85%);
+  }
+  .date-tile {
+    background-color: var(--background-color);
+    color: var(--header-text-color);
+  }
+}
+/* A countdown to an event, or a "Results" tag on a past one */
+.event-tag {
+  flex: none;
+  margin-left: auto;
+  padding: 0.05rem 0.6rem;
+  border: 1px solid var(--background-color);
+  border-radius: 999px;
+  color: var(--background-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.event-tag--countdown {
+  border-color: var(--main-bg-color);
+  background-color: var(--main-bg-color);
+}
+.events-past {
+  .events-section {
+    color: var(--muted-text-color);
+  }
+  .month-group__heading {
+    border-bottom: 1px solid var(--rule-color);
+    color: #444;
+  }
+  .date-tile {
+    background-color: #f1f3f5;
+    color: var(--muted-text-color);
+  }
+  .dated-item__title {
+    font-weight: 600;
+    color: #333;
+  }
+}

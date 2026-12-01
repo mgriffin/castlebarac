@@ -10,6 +10,17 @@ module EventsHelper
     time.strftime("%A, %-l:%M%P")
   end
 
+  # How long until an event, e.g. "Today", "in 4 days" or "in 3 weeks"
+  def event_countdown(event)
+    days = (event.start_time.to_date - Time.zone.today).to_i
+    return "Today" if days.zero?
+    return "Tomorrow" if days == 1
+    return "in #{days} days" if days < 14
+    return "in #{days / 7} weeks" if days < 63
+
+    "in #{days / 30} months"
+  end
+
   # e.g. "Monday 23 November 2026 at 11:00am", or just the day for an event
   # without a time
   def event_date(event)
