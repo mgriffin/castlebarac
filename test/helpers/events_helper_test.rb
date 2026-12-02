@@ -20,6 +20,18 @@ class EventsHelperTest < ActionView::TestCase
     assert_equal "Saturday 5 December 2026", event_date(no_time)
   end
 
+  test "counts down to an event" do
+    travel_to Time.zone.local(2026, 12, 1, 9) do
+      assert_equal "Today", event_countdown(Event.new(start_time: Time.zone.local(2026, 12, 1, 19)))
+      assert_equal "Tomorrow", event_countdown(Event.new(start_time: Time.zone.local(2026, 12, 2)))
+      assert_equal "in 4 days", event_countdown(Event.new(start_time: Time.zone.local(2026, 12, 5, 11)))
+      assert_equal "in 3 weeks", event_countdown(Event.new(start_time: Time.zone.local(2026, 12, 23)))
+      assert_equal "in 8 weeks", event_countdown(Event.new(start_time: Time.zone.local(2027, 2, 1)))
+      assert_equal "in 2 months", event_countdown(Event.new(start_time: Time.zone.local(2027, 2, 2)))
+      assert_equal "in 3 months", event_countdown(Event.new(start_time: Time.zone.local(2027, 3, 5)))
+    end
+  end
+
   test "draws a date tile" do
     tile = date_tile(Time.zone.local(2026, 5, 16, 10))
 

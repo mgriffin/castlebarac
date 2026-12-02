@@ -56,4 +56,10 @@ module Castlebarac
   def self.lexxy?(user = nil)
     Flipper.enabled?("lexxy", user)
   end
+
+  # The events list with what's coming up in a green panel and past events
+  # greyed out, being tried out. Turn on for individual users in Flipper.
+  def self.events_panel?(user = nil)
+    Flipper.enabled?("events-panel", user)
+  end
 end

@@ -13,6 +13,11 @@
               <span class="dated-item__title"><%= event.title %></span>
               <span class="dated-item__text"><%= event_when(event) %></span>
             </span>
+            <%- if local_assigns[:countdown] %>
+              <span class="event-tag event-tag--countdown"><%= event_countdown(event) %></span>
+            <%- elsif local_assigns[:with_results]&.include?(event.id) %>
+              <span class="event-tag">Results</span>
+            <%- end %>
           <%- end %>
         </li>
       <%- end %>

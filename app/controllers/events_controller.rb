@@ -9,6 +9,8 @@ class EventsController < ApplicationController
     @past_events = Event.order(start_time: :desc).where(start_time: ...Time.zone.now).group_by do |event|
       event.start_time.beginning_of_month
     end
+    @panel = Castlebarac.events_panel?(current_user)
+    @with_results = Event.with_results.ids.to_set if @panel
   end
 
   def show
