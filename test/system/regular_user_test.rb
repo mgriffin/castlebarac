@@ -24,7 +24,8 @@ class RegularUserTest < ApplicationSystemTestCase
 
     visit events_url
 
-    assert_selector "h2", text: "Upcoming Events"
-    assert_selector "h2", text: "Past Events"
+    assert_selector "h1", text: "Events"
+    assert_selector "h3", text: "Coming up"
+    assert_selector "h3", text: "Past events"
   end
 end

@@ -2,7 +2,7 @@
 <div class="content person-page">
   <header class="person-header">
     <div class="person-header__main">
-      <h2><%= @profile.fullname %></h2>
+      <h1><%= @profile.fullname %></h1>
       <p class="person-header__detail"><%= @profile.user.email %></p>
       <%- if (member_years = member_years_label(@profile.member_years)) %>
         <div class="person-header__chips">
