@@ -29,7 +29,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     get event_path(events(:first))
 
     assert_response :success
-    assert_select ".event-header h2", "Something happening"
+    assert_select ".event-header h1", "Something happening"
     assert_select ".event-header p", /2 races/
     assert_select ".race-jump a.race-chip", 2
     assert_select ".race-jump a.race-chip--club[href='##{dom_id(races(:one))}']", 1

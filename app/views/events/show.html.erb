@@ -9,7 +9,7 @@
   <header class="event-header">
     <%= date_tile(@event.start_time, large: true) %>
     <div>
-      <h2><%= @event.title %></h2>
+      <h1><%= @event.title %></h1>
       <p>
         <%= event_date(@event) %>
         <%- if @event.races.any? %>

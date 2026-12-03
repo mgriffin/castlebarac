@@ -81,7 +81,7 @@ class ProfileControllerTest < ActionDispatch::IntegrationTest
 
     get profile_url
 
-    assert_select ".person-header h2", "Bugs Bunny"
+    assert_select ".person-header h1", "Bugs Bunny"
     assert_select ".person-header", /bugs@acme.fake/
     assert_select ".person-chip", "Member 2025"
     assert_select ".person-header a[href=?]", edit_profile_path

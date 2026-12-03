@@ -3,7 +3,7 @@
 <div class="content person-page">
   <header class="person-header">
     <div>
-      <h2><%= @person.fullname %></h2>
+      <h1><%= @person.fullname %></h1>
       <%- chips = [(@person.age_group if @private_details), member_years_label(@person.member_years)].compact %>
       <%- if chips.any? %>
         <div class="person-header__chips">

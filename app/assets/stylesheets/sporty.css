@@ -18,6 +18,17 @@
   --bs-secondary-color: var(--muted-text-color);
 }
 
+/* Every page has one h1, the size of Bootstrap's h2. Admin pages make
+   theirs smaller with .h3. */
+h1 {
+  font-size: calc(1.325rem + 0.9vw);
+}
+@media (min-width: 1200px) {
+  h1 {
+    font-size: 2rem;
+  }
+}
+
 .navbar-nav {
   --bs-nav-link-color: var(--header-text-color);
   --bs-nav-link-hover-color: hsl(0, 0%, 80%);
@@ -187,7 +198,7 @@ table.results {
   margin-bottom: 1rem;
   border-bottom: 1px solid var(--rule-color);
 
-  h2,
+  h1,
   p {
     margin: 0;
   }
@@ -525,7 +536,7 @@ table.admin-table {
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--rule-color);
 
-  h2 {
+  h1 {
     margin: 0;
   }
 }
@@ -718,6 +729,7 @@ abbr.person-results__pb {
   border: 1px solid var(--rule-color);
   border-radius: 8px;
 
+  h1,
   h2 {
     margin-bottom: 0.25rem;
   }
@@ -780,7 +792,7 @@ abbr.person-results__pb {
   gap: 1rem;
   margin-bottom: 1rem;
 
-  h2 {
+  h1 {
     margin: 0;
   }
 }

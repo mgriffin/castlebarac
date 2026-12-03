@@ -1,7 +1,7 @@
 <%- content_for :title, "News" %>
 <div class="content">
   <header class="page-header">
-    <h2>News</h2>
+    <h1>News</h1>
     <%- if policy(Post.new).new? %>
       <%= link_to "Add a post", new_post_path, class: "btn btn-sm btn-primary" %>
     <%- end %>

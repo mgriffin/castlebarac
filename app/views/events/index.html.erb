@@ -1,7 +1,7 @@
 <%- content_for :title, "Events" %>
 <div class="content">
   <header class="page-header">
-    <h2>Events</h2>
+    <h1>Events</h1>
     <%- if policy(Event.new).new? %>
       <%= link_to "Add an event", new_event_path, class: "btn btn-sm btn-primary" %>
     <%- end %>
