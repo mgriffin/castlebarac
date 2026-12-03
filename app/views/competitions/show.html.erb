@@ -1,7 +1,7 @@
 <% content_for :title, @competition.name %>
 <div class="content">
   <h1><%= @competition.name %></h1>
-  <p class="subtle">
+  <p class="text-body-secondary">
     <%= l @competition.date, format: :long %><%= " at #{@competition.venue}" if @competition.venue.present? %>
   </p>
 

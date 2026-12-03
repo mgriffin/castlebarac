@@ -1,7 +1,7 @@
 <% content_for :title, "Choose an athlete" %>
 <div class="content">
   <h1>Who are you entering?</h1>
-  <p class="subtle"><%= @competition.name %></p>
+  <p class="text-body-secondary"><%= @competition.name %></p>
 
   <%- if policy(@entry).enter_anyone? %>
     <%= form_with url: competition_entry_athletes_path(@competition), class: "mb-4" do |form| %>

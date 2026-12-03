@@ -4,7 +4,7 @@
     <article class="card mb-3 competition-card">
       <div class="card-body">
         <h2 class="card-title"><%= link_to competition.name, competition_path(competition) %></h2>
-        <div class="card-subtitle mb-2 text-body-tertiary">
+        <div class="card-subtitle mb-2 text-body-secondary">
           <%= l competition.date, format: :long %><%= " at #{competition.venue}" if competition.venue.present? %>
         </div>
         <p class="card-text">Entries are open until <strong><%= l competition.entries_close_at, format: :long %></strong>.</p>
