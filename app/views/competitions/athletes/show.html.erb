@@ -1,7 +1,7 @@
 <% content_for :title, "Events for #{@athlete.firstname}" %>
 <div class="content">
   <h1>Events for <%= @athlete.fullname %></h1>
-  <p class="subtle"><%= @competition.name %></p>
+  <p class="text-body-secondary"><%= @competition.name %></p>
 
   <%- if @events.empty? %>
     <p>There aren't any events <%= @athlete.firstname %> can enter in this competition.</p>
@@ -39,7 +39,7 @@
             <%= check_box_tag "competition_event_ids[]", event.id, true, id: "event_#{event.id}",
                               class: "form-check-input", disabled: true %>
             <label class="form-check-label" for="event_<%= event.id %>">
-              <%= event.name %> <span class="subtle">(already entered by someone else)</span>
+              <%= event.name %> <span class="text-body-secondary">(already entered by someone else)</span>
             </label>
           <%- elsif event.requires_confirmation? && !@staff_confirms %>
             <div data-controller="event-confirmation">
@@ -61,7 +61,7 @@
                               id: "event_#{event.id}", class: "form-check-input" %>
             <%= render "event_label", event: %>
             <%- if event.requires_confirmation? %>
-              <div class="subtle small"><%= t(".staff_confirmation") %></div>
+              <div class="text-body-secondary small"><%= t(".staff_confirmation") %></div>
             <%- end %>
           <%- end %>
         </div>

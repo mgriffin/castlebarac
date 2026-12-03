@@ -34,7 +34,7 @@
               <td>
                 <%- if line.confirmed? %>
                   <%= user_name(line.confirmed_by) %>
-                  <span class="subtle small"><%= l line.confirmed_at, format: :short %></span>
+                  <span class="text-body-secondary small"><%= l line.confirmed_at, format: :short %></span>
                 <%- elsif line.awaiting_confirmation? %>
                   <span class="badge text-bg-warning">Not confirmed</span>
                 <%- end %>

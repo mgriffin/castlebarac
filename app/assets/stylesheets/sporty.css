@@ -13,6 +13,9 @@
   --club-tint: hsl(from var(--background-color) h s 94);
   --muted-text-color: #6c757d;
   --rule-color: #e9ecef;
+
+  /* Bootstrap's grey text, e.g. text-body-secondary, matches the rest */
+  --bs-secondary-color: var(--muted-text-color);
 }
 
 .navbar-nav {
