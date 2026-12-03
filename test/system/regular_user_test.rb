@@ -15,7 +15,7 @@ class RegularUserTest < ApplicationSystemTestCase
 
     visit post_url(post.url)
 
-    assert_selector "h3", text: "Comments"
+    assert_selector "h2.comments__heading", text: "comment"
     assert_selector "input[type=submit][value=Post]"
   end
 

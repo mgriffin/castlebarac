@@ -22,7 +22,7 @@ class LoggedOutUserTest < ApplicationSystemTestCase
 
     visit post_url(post.url)
 
-    refute_selector "h3", text: "Comments"
+    refute_selector "h2.comments__heading"
     refute_selector "button", text: "Post"
   end
 
