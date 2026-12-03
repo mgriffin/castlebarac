@@ -3,7 +3,7 @@
   <%- if policy(TimeTrial.new).new? %>
     <%= link_to "Add a time trial", new_time_trial_path %>
   <%- end %>
-  <h1>Past Time Trials</h1>
+  <h1>Past time trials</h1>
   <%- if @time_trials.empty? %>
     <p>There are no time trials recorded yet</p>
   <%- else %>
