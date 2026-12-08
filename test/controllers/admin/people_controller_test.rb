@@ -84,6 +84,7 @@ module Admin
       patch admin_person_url(people(:ciara)), params: { person: { year: "15" } }
 
       assert_response :unprocessable_content
+      assert_select ".alert-danger li", /Year/
     end
 
     test "keeps a gender it doesn't know" do
