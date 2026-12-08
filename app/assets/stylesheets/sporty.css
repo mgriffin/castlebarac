@@ -4,20 +4,25 @@
   --header-text-color: hsl(0, 0%, 100%); /* white */
   --nav-link-color: var(--header-text-color);
   --main-bg-color: hsl(0, 0%, 100%); /* white */
-  --main-text-color: hsl(0, 0%, 0%); /* black */
+  /* Not quite black: a very dark shade of the club green */
+  --main-text-color: hsl(from var(--background-color) h 20% 15%);
   --main-link-color: var(--background-color);
   --border-color: hsl(from var(--background-color) h, s, 0%);
   --footer-text-color: var(--header-text-color);
   --banner-info-fg: #055160;
   --banner-info-bg: #cff4fc;
   --club-tint: hsl(from var(--background-color) h s 94);
-  /* Three shades of text: main, soft (excerpts and the like) and muted */
-  --soft-text-color: #495057;
-  --muted-text-color: #6c757d;
+  /* Three shades of text: main, soft (excerpts and the like) and muted,
+     all leaning towards the club green rather than Bootstrap's blue-grey */
+  --soft-text-color: hsl(from var(--background-color) h 9% 31%);
+  --muted-text-color: hsl(from var(--background-color) h 7% 44%);
   --rule-color: #e9ecef;
 
   /* Bootstrap's grey text, e.g. text-body-secondary, matches the rest */
   --bs-secondary-color: var(--muted-text-color);
+  /* and so do Bootstrap's body text and tables */
+  --bs-body-color: var(--main-text-color);
+  --bs-emphasis-color: var(--main-text-color);
 }
 
 /* Every page has one h1, the size of Bootstrap's h2. Admin pages make
