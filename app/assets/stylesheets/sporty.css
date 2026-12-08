@@ -11,6 +11,8 @@
   --banner-info-fg: #055160;
   --banner-info-bg: #cff4fc;
   --club-tint: hsl(from var(--background-color) h s 94);
+  /* Three shades of text: main, soft (excerpts and the like) and muted */
+  --soft-text-color: #495057;
   --muted-text-color: #6c757d;
   --rule-color: #e9ecef;
 
@@ -76,7 +78,7 @@ nav#main-nav {
 
 .main {
   background-color: var(--main-bg-color);
-  color: #000;
+  color: var(--main-text-color);
 
   /* Links styled as buttons keep Bootstrap's colours */
   a:not(.btn) {
@@ -107,7 +109,7 @@ th {
 }
 
 thead {
-  border-bottom: 1px solid #dbdbdb;
+  border-bottom: 1px solid var(--bs-border-color);
 }
 
 table.results {
@@ -134,7 +136,7 @@ table.results {
     border-bottom: 1px solid var(--rule-color);
   }
   tbody tr:nth-child(even):not(.cbac) {
-    background-color: #fafbfa;
+    background-color: var(--bs-tertiary-bg);
   }
 
   /* Name, club and county share what's left */
@@ -215,10 +217,10 @@ table.results {
 /* Beats the link colour from .main a:not(.btn) by coming later */
 .main a.race-chip {
   padding: 0.2rem 0.65rem;
-  border: 1px solid #dee2e6;
+  border: 1px solid var(--bs-border-color);
   border-radius: 999px;
   font-size: 0.8rem;
-  color: #212529;
+  color: var(--main-text-color);
   text-decoration: none;
 
   &:hover {
@@ -279,7 +281,7 @@ ul.autocomplete {
   left: 0;
   right: 0;
   z-index: 99;
-  border: 1px solid #ddd;
+  border: 1px solid var(--bs-border-color);
   border-top: none;
   border-radius: 0 0 4px 4px;
   list-style-type: none;
@@ -401,7 +403,7 @@ div.impersonate-bar {
 
   p {
     margin: 0;
-    color: #444;
+    color: var(--soft-text-color);
   }
 }
 /* The upcoming events on the home page, each with a date tile */
@@ -704,7 +706,7 @@ abbr.person-results__pb {
 }
 .news-card__text {
   margin-bottom: 0.6rem;
-  color: #495057;
+  color: var(--soft-text-color);
 }
 .news-card__footer {
   display: flex;
@@ -844,7 +846,7 @@ abbr.person-results__pb {
 .dated-item__text {
   display: block;
   font-size: 0.85rem;
-  color: #495057;
+  color: var(--soft-text-color);
 }
 
 /* A news post: a narrow column that's easy to read */
@@ -981,7 +983,7 @@ abbr.person-results__pb {
 .post__body {
   font-size: 1.05rem;
   line-height: 1.65;
-  color: #343a40;
+  color: var(--main-text-color);
 
   img {
     height: auto;
@@ -1069,14 +1071,14 @@ abbr.person-results__pb {
   }
   .month-group__heading {
     border-bottom: 1px solid var(--rule-color);
-    color: #444;
+    color: var(--soft-text-color);
   }
   .date-tile {
-    background-color: #f1f3f5;
+    background-color: var(--bs-secondary-bg);
     color: var(--muted-text-color);
   }
   .dated-item__title {
     font-weight: 600;
-    color: #333;
+    color: var(--soft-text-color);
   }
 }
