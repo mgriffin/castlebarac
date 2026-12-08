@@ -1,13 +1,12 @@
 <%- content_for :title, @coach_post.title %>
-<section class="content">
-  <article class="card mb-3">
-    <div class="card-body">
-      <h2 class="card-title"><%= @coach_post.title %></h2>
-      <div class="card-subtitle mb-2 text-body-secondary">
-        by <%= @coach_post.user.name %>
-      on <%= l @coach_post.created_at.to_date, format: :day_month_year %>
-      </div>
-      <span class="card-text"><%= @coach_post.content %></span>
-    </div>
-  </article>
-</section>
+<article class="content post">
+  <nav class="page-nav">
+    <%= link_to "← Coaches Corner", coaches_path %>
+  </nav>
+  <time class="post__date" datetime="<%= @coach_post.created_at.to_date.iso8601 %>"><%= @coach_post.created_at.strftime("%A, %-d %B %Y") %></time>
+  <h1 class="post__title"><%= @coach_post.title %></h1>
+  <p class="text-body-secondary">by <%= @coach_post.user.name %></p>
+  <div class="post__body">
+    <%= @coach_post.content %>
+  </div>
+</article>

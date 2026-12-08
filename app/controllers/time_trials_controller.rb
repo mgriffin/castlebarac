@@ -3,9 +3,10 @@
 class TimeTrialsController < ApplicationController
   def index
     @time_trials = TimeTrial
-                   .select("STRFTIME('%Y-%m-%d', recorded_at) day, id")
-                   .group("STRFTIME('%Y-%m-%d', recorded_at)")
-                   .order(day: :desc)
+                   .left_joins(:tt_times)
+                   .group(:id)
+                   .select("time_trials.*, COUNT(tt_times.id) AS runners")
+                   .order(recorded_at: :desc, id: :desc)
     authorize @time_trials
   end
 

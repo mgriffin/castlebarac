@@ -860,6 +860,30 @@ abbr.person-results__pb {
   margin-bottom: 1.25rem;
   font-size: 0.9rem;
 }
+/* Tabs linking the pages of one section, e.g. Coaches Corner */
+.section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 2px solid var(--rule-color);
+}
+.main a.section-tabs__tab {
+  margin-bottom: -2px;
+  padding: 0.5rem 0.9rem;
+  border-bottom: 2px solid transparent;
+  color: var(--muted-text-color);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--main-text-color);
+  }
+  &[aria-current="page"] {
+    border-bottom-color: var(--background-color);
+    color: var(--background-color);
+  }
+}
 .post__date {
   font-size: 0.75rem;
   font-weight: 700;
