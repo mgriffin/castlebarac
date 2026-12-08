@@ -1,0 +1,11 @@
+<%- content_for :title, "Page not found" %>
+<div class="content error-page">
+  <p class="error-page__code">404</p>
+  <h1>Page not found</h1>
+  <p>That page doesn't exist. It may have moved, or the link may be wrong.</p>
+  <nav class="error-page__links">
+    <%= link_to "Home", root_path, class: "btn btn-primary" %>
+    <%= link_to "News", posts_path, class: "btn btn-outline-primary" %>
+    <%= link_to "Events", events_path, class: "btn btn-outline-primary" %>
+  </nav>
+</div>

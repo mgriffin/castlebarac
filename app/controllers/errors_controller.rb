@@ -1,19 +1,26 @@
 # frozen_string_literal: true
 
+# Renders the page for an error, set as the exceptions app in
+# config/application.rb. Rails gives the status as the path, e.g. "/404".
 class ErrorsController < ApplicationController
   # Public pages
   skip_after_action :verify_authorized
 
-  def not_found
-    render "errors/not_found", status: :not_found
+  def show
+    @status = request.path_info.delete_prefix("/").to_i
+    @status = 500 unless @status.between?(400, 599)
+    return head @status unless request.format.html?
+
+    render @status == 404 ? "not_found" : "error", status: @status
+  rescue StandardError
+    # The layout needs the database, so this may be what's broken
+    render file: Rails.public_path.join("500.html"), layout: false, status: @status
   end
 
-  def internal_error
-    exception = ActionDispatch::ExceptionWrapper.new(
-      Rails.backtrace_cleaner,
-      request.env["action_dispatch.exception"]
-    )
+  private
 
-    render "errors/internal_error", status: :internal_server_error, locals: { exception: }
+  def exception
+    @exception ||= request.env["action_dispatch.exception"]
   end
+  helper_method :exception
 end

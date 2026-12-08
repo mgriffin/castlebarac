@@ -43,6 +43,9 @@ module Castlebarac
 
     ### For Pundit
     config.action_dispatch.rescue_responses["Pundit::NotAuthorizedError"] = :not_found
+
+    # Show errors in the site's own pages, not the static ones in public/
+    config.exceptions_app = ->(env) { ErrorsController.action(:show).call(env) }
   end
 
   # Competition entries and payments. Turn on for individual users in

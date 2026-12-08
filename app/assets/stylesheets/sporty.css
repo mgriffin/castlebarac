@@ -935,6 +935,28 @@ abbr.person-results__pb {
     white-space: nowrap;
   }
 }
+/* The page for a missing page or an error */
+.error-page {
+  max-width: 36rem;
+  margin: 2rem auto;
+  text-align: center;
+}
+.error-page__code {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--background-color);
+}
+.error-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.error-page pre {
+  text-align: left;
+}
 .post__date {
   font-size: 0.75rem;
   font-weight: 700;
