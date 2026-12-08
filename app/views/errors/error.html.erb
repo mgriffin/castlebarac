@@ -1,0 +1,17 @@
+<%- content_for :title, "Something went wrong" %>
+<div class="content error-page">
+  <p class="error-page__code"><%= @status %></p>
+  <h1>Something went wrong</h1>
+  <%- if @status >= 500 %>
+    <p>Something broke on our side, sorry. Try again in a minute.</p>
+  <%- else %>
+    <p>That didn't work. Go back, reload the page and try again.</p>
+  <%- end %>
+  <nav class="error-page__links">
+    <%= link_to "Home", root_path, class: "btn btn-primary" %>
+  </nav>
+  <%- if @status >= 500 && admin? && exception %>
+    <h2 class="h5 mt-4"><%= exception.message %></h2>
+    <pre class="small"><%= Rails.backtrace_cleaner.clean(exception.backtrace.to_a).join("\n") %></pre>
+  <%- end %>
+</div>
