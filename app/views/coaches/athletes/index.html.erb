@@ -1,9 +1,13 @@
 <% content_for :title, "Athletes' ages" %>
 <div class="content">
+  <header class="page-header">
+    <h1>Coaches Corner</h1>
+  </header>
+  <%= render "coaches/tabs" %>
   <div class="d-flex align-items-center justify-content-between mb-3">
-    <h1 class="h3 mb-0">
-      Athletes' ages <span class="fs-6 fw-normal text-body-secondary"><%= @people.size %></span>
-    </h1>
+    <p class="mb-0 fw-bold">
+      <%= pluralize(@people.size, "athlete") %>
+    </p>
     <%- if params[:missing] == "year" %>
       <%= link_to "Show everyone", coaches_athletes_path, class: "btn btn-sm btn-outline-secondary" %>
     <%- else %>

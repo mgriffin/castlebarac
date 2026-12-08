@@ -1,0 +1,5 @@
+<nav class="section-tabs" aria-label="Coaches Corner">
+  <%- [["Notes", coaches_path], ["Time trials", time_trials_path], ["Athletes' ages", coaches_athletes_path]].each do |name, path| %>
+    <%= link_to name, path, class: "section-tabs__tab", aria: {current: ("page" if current_page?(path))} %>
+  <%- end %>
+</nav>

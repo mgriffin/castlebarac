@@ -1,15 +1,28 @@
 <%- content_for :title, "Time trials" %>
 <div class="content">
-  <%- if policy(TimeTrial.new).new? %>
-    <%= link_to "Add a time trial", new_time_trial_path %>
-  <%- end %>
-  <h1>Past time trials</h1>
+  <header class="page-header">
+    <h1>Coaches Corner</h1>
+    <%- if policy(TimeTrial.new).new? %>
+      <%= link_to "Add a time trial", new_time_trial_path, class: "btn btn-sm btn-primary" %>
+    <%- end %>
+  </header>
+  <%= render "coaches/tabs" %>
   <%- if @time_trials.empty? %>
     <p>There are no time trials recorded yet</p>
   <%- else %>
-    <ul>
+    <ul class="dated-list">
       <%- @time_trials.each do |tt| %>
-        <li><%= link_to Date.parse(tt.day).strftime("%-d %B %Y"), time_trial_path(tt) %></li>
+        <li>
+          <%= link_to time_trial_path(tt), class: "dated-item" do %>
+            <%= date_tile(tt.recorded_at) %>
+            <span>
+              <span class="dated-item__title"><%= tt.recorded_at.strftime("%A %-d %B %Y") %></span>
+              <span class="dated-item__text">
+                <%= [distance_to_human(tt.distance), tt.surface, pluralize(tt.runners, "runner")].compact_blank.join(" · ") %>
+              </span>
+            </span>
+          <%- end %>
+        </li>
       <%- end %>
     </ul>
   <%- end %>

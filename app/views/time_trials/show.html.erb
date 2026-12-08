@@ -1,5 +1,8 @@
 <%- content_for :title, "Time trial on #{@time_trial.recorded_at.strftime("%-d %B %Y")}" %>
 <div class="content">
+  <nav class="page-nav">
+    <%= link_to "← All time trials", time_trials_path %>
+  </nav>
   <h1><%= @time_trial.recorded_at.strftime("%-d %B %Y") %>
   (<%= distance_to_human(@time_trial.distance) %>)
   </h1>
@@ -7,16 +10,20 @@
   <p>Missing someone? Why not <%= link_to "add them?", new_time_trial_tt_time_path(@time_trial), data: {turbo_stream: true} %></p>
   <div id="questions"></div>
 
-  <table>
-    <tr>
-      <th>Name</th>
-      <th>Time</th>
-    </tr>
-    <%- @time_trial.tt_times.each do |tt| %>
+  <table class="table admin-table">
+    <thead class="table-light">
       <tr>
-        <td><%= link_to tt.person.fullname, person_path(tt.person) %></td>
-        <td><%= tt.net_time %></td>
+        <th scope="col">Name</th>
+        <th scope="col">Time</th>
       </tr>
-    <%- end %>
+    </thead>
+    <tbody>
+      <%- @time_trial.tt_times.each do |tt| %>
+        <tr>
+          <td><%= link_to tt.person.fullname, person_path(tt.person) %></td>
+          <td><%= tt.net_time %></td>
+        </tr>
+      <%- end %>
+    </tbody>
   </table>
 </div>

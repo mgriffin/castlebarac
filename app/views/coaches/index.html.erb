@@ -1,17 +1,29 @@
 <%- content_for :title, "Coaches Corner" %>
-<h1>Hi coaches</h1>
-
-<%= link_to "Time Trials", time_trials_url %> |
-<%= link_to "Athletes' ages", coaches_athletes_path %>
-
-<h3>Info</h3>
-<%- if policy(Coach::Post.new).new? %>
-  <%= link_to "Add a post", new_coaches_post_path %>
-<%- end %>
-<%- if @coaches_posts.empty? %>
-  <p>There are no posts yet, why not <%= link_to "add one", new_coaches_post_path %></p>
-<%- else %>
-  <ul>
-  <%= render(CoachesPostComponent.with_collection(@coaches_posts)) %>
-  </ul>
-<%- end %>
+<div class="content">
+  <header class="page-header">
+    <h1>Coaches Corner</h1>
+    <%- if policy(Coach::Post.new).new? %>
+      <%= link_to "Add a post", new_coaches_post_path, class: "btn btn-sm btn-primary" %>
+    <%- end %>
+  </header>
+  <%= render "coaches/tabs" %>
+  <%- if @coaches_posts.empty? %>
+    <p>There are no posts yet, why not <%= link_to "add one", new_coaches_post_path %>?</p>
+  <%- else %>
+    <ul class="dated-list">
+      <%- @coaches_posts.each do |post| %>
+        <li>
+          <%= link_to coaches_post_path(post), class: "dated-item" do %>
+            <%= date_tile(post.created_at) %>
+            <span>
+              <span class="dated-item__title"><%= post.title %></span>
+              <span class="dated-item__text">
+                <%= [post.user.name, post.content.to_plain_text.truncate(90)].compact_blank.join(" · ") %>
+              </span>
+            </span>
+          <%- end %>
+        </li>
+      <%- end %>
+    </ul>
+  <%- end %>
+</div>
