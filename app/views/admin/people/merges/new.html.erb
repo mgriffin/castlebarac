@@ -1,0 +1,85 @@
+<%- content_for :title, "Merge #{@duplicate.fullname}" %>
+<div class="content">
+  <h1 class="h3">Merge <%= @duplicate.fullname %> into <%= @keep.fullname %></h1>
+  <p>
+    Everything on the left moves to the person on the right, and the one on the left is deleted.
+    Blank details on the right are filled in from the left. This can't be undone.
+  </p>
+
+  <div class="table-responsive">
+    <table class="table admin-table align-middle">
+      <thead class="table-light">
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">Deleted</th>
+          <th scope="col">Kept</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%- people = [@duplicate, @keep] %>
+        <tr>
+          <th scope="row">Name</th>
+          <%- people.each do |person| %>
+            <td>
+              <%= link_to person.fullname, person_path(person) %>
+              <span class="d-block small text-body-secondary"><%= person.slug %></span>
+            </td>
+          <%- end %>
+        </tr>
+        <%- { "Year of birth" => :year, "Gender" => :gender, "AAI number" => :aai_number }.each do |label, field| %>
+          <tr>
+            <th scope="row"><%= label %></th>
+            <%- people.each do |person| %>
+              <td><%= person[field].presence || "—" %></td>
+            <%- end %>
+          </tr>
+        <%- end %>
+        <tr>
+          <th scope="row">Account</th>
+          <%- people.each do |person| %>
+            <td><%= person.user&.email || "—" %></td>
+          <%- end %>
+        </tr>
+        <tr>
+          <th scope="row">Results</th>
+          <%- people.each do |person| %>
+            <td><%= person.results.size %></td>
+          <%- end %>
+        </tr>
+        <tr>
+          <th scope="row">Time trials</th>
+          <%- people.each do |person| %>
+            <td><%= person.tt_times.size %></td>
+          <%- end %>
+        </tr>
+        <tr>
+          <th scope="row">Teams</th>
+          <%- people.each do |person| %>
+            <td><%= person.teams.map(&:name).to_sentence.presence || "—" %></td>
+          <%- end %>
+        </tr>
+        <tr>
+          <th scope="row">Member in</th>
+          <%- people.each do |person| %>
+            <td><%= person.member_years.to_sentence.presence || "—" %></td>
+          <%- end %>
+        </tr>
+        <tr>
+          <th scope="row">Family</th>
+          <%- people.each do |person| %>
+            <td><%= (person.parents + person.children).map(&:fullname).to_sentence.presence || "—" %></td>
+          <%- end %>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 align-items-center">
+    <%= button_to "Merge into #{@keep.fullname}", admin_person_merge_path(@duplicate, into_id: @keep.id),
+                  class: "btn btn-danger",
+                  form: { data: { turbo_confirm: "Merge #{@duplicate.fullname} into #{@keep.fullname}? This can't be undone." } } %>
+    <%= link_to "Keep the left one instead", new_admin_person_merge_path(@keep, into_id: @duplicate.id),
+                class: "btn btn-outline-secondary" %>
+    <%= link_to "Cancel", edit_admin_person_path(@duplicate) %>
+  </div>
+</div>

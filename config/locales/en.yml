@@ -77,6 +77,11 @@ en:
           no_account: "There's no account with that email address"
         destroy:
           unlinked: "Unlinked %{email} from %{name}"
+      merges:
+        create:
+          merged: "Merged %{duplicate} into %{keep}"
+        new:
+          choose_someone: "Choose someone else from the list to merge them into"
       relationships:
         create:
           already_linked: "%{parent} is already linked as the parent of %{child}"

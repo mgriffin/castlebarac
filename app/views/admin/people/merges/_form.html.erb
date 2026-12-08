@@ -1,0 +1,32 @@
+<section class="mt-4" aria-labelledby="merge-heading">
+  <h2 id="merge-heading" class="h5">Merge</h2>
+  <p>
+    If <%= person.fullname %> was added twice, merge this one into the other.
+    Their results, teams, family and account move across, and this one is deleted.
+  </p>
+  <%- others = Person.named(person.fullname) - [person] %>
+  <%- if others.any? %>
+    <p class="mb-2">Others with the same name:</p>
+    <ul>
+      <%- others.each do |other| %>
+        <li>
+          <%= link_to "#{other.fullname} (#{other.slug})", new_admin_person_merge_path(person, into_id: other.id) %>
+          <span class="text-body-secondary">
+            <%= [other.year && "born #{other.year}", pluralize(other.results.size, "result")].compact.join(", ") %>
+          </span>
+        </li>
+      <%- end %>
+    </ul>
+  <%- end %>
+  <%= form_with url: new_admin_person_merge_path(person), method: :get,
+                data: { controller: "autocomplete", autocomplete_url_value: people_search_index_url } do |form| %>
+    <div class="auto mb-3">
+      <%= form.label :into, "Merge #{person.firstname} into...", class: "form-label" %>
+      <%= form.text_field :into, required: true, autocomplete: "off", class: "form-control",
+                                 data: { autocomplete_target: "input" } %>
+      <%= form.hidden_field :into_id, data: { autocomplete_target: "hidden" } %>
+      <ul class="autocomplete" data-autocomplete-target="results"></ul>
+    </div>
+    <%= form.submit "Compare them", name: nil, class: "btn btn-outline-primary" %>
+  <%- end %>
+</section>

@@ -66,6 +66,7 @@ Rails.application.routes.draw do
     resources :people, only: %i[index new create edit update] do
       resources :relationships, only: :create, module: :people
       resource :account, only: %i[create destroy], module: :people
+      resource :merge, only: %i[new create], module: :people
     end
     resources :members, only: :index
     resources :member_lists, only: %i[new create] do
