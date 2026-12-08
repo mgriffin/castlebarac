@@ -884,6 +884,57 @@ abbr.person-results__pb {
     color: var(--background-color);
   }
 }
+/* Training times: where we train, then a card for each group */
+.training-venue {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background-color: var(--club-tint);
+  font-size: 0.9rem;
+
+  strong {
+    color: var(--background-color);
+  }
+}
+.training-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+}
+.training-group {
+  padding: 0.8rem;
+  border: 1px solid var(--rule-color);
+  border-top: 4px solid var(--background-color);
+  border-radius: 10px;
+}
+.training-group__name {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.training-group__ages {
+  margin-bottom: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--muted-text-color);
+}
+.training-group__sessions {
+  margin: 0;
+  font-size: 0.9rem;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    border-top: 1px solid var(--rule-color);
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+    white-space: nowrap;
+  }
+}
 .post__date {
   font-size: 0.75rem;
   font-weight: 700;
