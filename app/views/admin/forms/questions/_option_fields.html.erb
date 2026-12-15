@@ -1,0 +1,20 @@
+<fieldset class="row g-2 align-items-end mb-2">
+  <div class="col-md-6">
+    <%= form.label :label, "Option", class: "form-label" %>
+    <%= form.text_field :label, class: "form-control", placeholder: "Saturday 9 January" %>
+  </div>
+  <div class="col-md-2">
+    <%= form.label :min_age, "From", class: "form-label" %>
+    <%= form.select :min_age, AgeLimits::AGE_GROUPS, { include_blank: "Any" }, class: "form-select" %>
+  </div>
+  <div class="col-md-2">
+    <%= form.label :max_age, "To", class: "form-label" %>
+    <%= form.select :max_age, AgeLimits::AGE_GROUPS, { include_blank: "Any" }, class: "form-select" %>
+  </div>
+  <%- if form.object.persisted? %>
+    <div class="col-md-2 form-check">
+      <%= form.check_box :_destroy, class: "form-check-input" %>
+      <%= form.label :_destroy, "Remove", class: "form-check-label" %>
+    </div>
+  <%- end %>
+</fieldset>

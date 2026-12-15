@@ -1,0 +1,90 @@
+<%- content_for :title, @form.title %>
+<div class="content">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0"><%= @form.title %></h1>
+    <%= link_to "Edit", edit_admin_form_path(@form), class: "btn btn-sm btn-outline-secondary" %>
+  </div>
+
+  <dl class="row">
+    <dt class="col-sm-4">Status</dt>
+    <dd class="col-sm-8">
+      <%= render "status", form: @form %>
+      <%- if @form.responses_open? %>
+        <%= button_to "Close the form", admin_form_opening_path(@form), method: :delete,
+                                                                        class: "btn btn-sm btn-outline-secondary ms-2",
+                                                                        form_class: "d-inline" %>
+      <%- else %>
+        <%= button_to "Open the form", admin_form_opening_path(@form), class: "btn btn-sm btn-primary ms-2",
+                                                                       form_class: "d-inline" %>
+      <%- end %>
+    </dd>
+    <dt class="col-sm-4">Who can fill it in</dt>
+    <dd class="col-sm-8"><%= @form.sign_in_required? ? "People who are signed in" : "Anyone" %></dd>
+    <dt class="col-sm-4">Age groups</dt>
+    <dd class="col-sm-8">
+      <%= @form.age_limits_label || "Any" %> in <%= @form.age_year %>
+    </dd>
+    <%- if @form.created_by %>
+      <dt class="col-sm-4">Made by</dt>
+      <dd class="col-sm-8"><%= @form.created_by.name %></dd>
+    <%- end %>
+  </dl>
+
+  <div class="d-flex align-items-center justify-content-between mt-4 mb-2">
+    <h2 class="h4 mb-0">Questions</h2>
+    <%= link_to "Add a question", new_admin_form_question_path(@form), class: "btn btn-sm btn-primary" %>
+  </div>
+  <p class="form-text">Everyone is also asked for their email address.</p>
+
+  <%- if @questions.empty? %>
+    <p>There are no questions yet.</p>
+  <%- else %>
+    <ol class="list-group list-group-numbered mb-3">
+      <%- @questions.each_with_index do |question, index| %>
+        <li class="list-group-item d-flex justify-content-between align-items-start gap-3">
+          <div class="ms-2 me-auto">
+            <div class="fw-semibold">
+              <%= question.label %><%= " *" if question.required? %>
+            </div>
+            <div class="small text-body-secondary">
+              <%= t(question.kind, scope: :form_question_kinds) %>
+              <%- if question.shown_if_option %>
+                · only if “<%= question.shown_if_option.label %>” was ticked
+              <%- end %>
+            </div>
+            <%- if question.choice? %>
+              <ul class="small mb-0 mt-1">
+                <%- question.options.each do |option| %>
+                  <li>
+                    <%= option.label %>
+                    <%- if option.age_limited? %>
+                      <span class="badge text-bg-light"><%= option.age_limits_label %></span>
+                    <%- end %>
+                  </li>
+                <%- end %>
+              </ul>
+            <%- end %>
+          </div>
+          <div class="d-flex gap-1 flex-shrink-0">
+            <%- unless index.zero? %>
+              <%= button_to "↑", move_admin_form_question_path(@form, question, direction: "up"),
+                            method: :patch, class: "btn btn-sm btn-outline-secondary",
+                            title: "Move up", aria: { label: "Move up" } %>
+            <%- end %>
+            <%- unless index == @questions.size - 1 %>
+              <%= button_to "↓", move_admin_form_question_path(@form, question, direction: "down"),
+                            method: :patch, class: "btn btn-sm btn-outline-secondary",
+                            title: "Move down", aria: { label: "Move down" } %>
+            <%- end %>
+            <%= link_to "Edit", edit_admin_form_question_path(@form, question),
+                        class: "btn btn-sm btn-outline-secondary" %>
+          </div>
+        </li>
+      <%- end %>
+    </ol>
+  <%- end %>
+
+  <hr>
+  <%= button_to "Delete this form", admin_form_path(@form), method: :delete, class: "btn btn-sm btn-outline-danger",
+                                                            data: { turbo_confirm: "Delete #{@form.title}?" } %>
+</div>

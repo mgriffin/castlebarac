@@ -1,0 +1,20 @@
+hurdles:
+  question: skills_sessions
+  position: 0
+  label: 60m hurdles
+  min_age: 11
+
+long_jump:
+  question: skills_sessions
+  position: 1
+  label: Long jump
+
+hurdles_jan9:
+  question: skills_hurdles_dates
+  position: 0
+  label: Saturday 9 January
+
+hurdles_jan16:
+  question: skills_hurdles_dates
+  position: 1
+  label: Saturday 16 January

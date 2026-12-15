@@ -1,0 +1,32 @@
+<%- content_for :title, "Forms" %>
+<div class="content">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Forms</h1>
+    <%= link_to "New form", new_admin_form_path, class: "btn btn-sm btn-primary" %>
+  </div>
+
+  <%- if @forms.empty? %>
+    <p>There are no forms yet.</p>
+  <%- else %>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle admin-table">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">Form</th>
+            <th scope="col">Made by</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%- @forms.each do |form| %>
+            <tr>
+              <td><%= link_to form.title, admin_form_path(form) %></td>
+              <td><%= form.created_by&.name || "–" %></td>
+              <td><%= render "status", form: %></td>
+            </tr>
+          <%- end %>
+        </tbody>
+      </table>
+    </div>
+  <%- end %>
+</div>

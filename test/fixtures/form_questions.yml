@@ -1,0 +1,27 @@
+skills_athlete:
+  form: skills
+  position: 0
+  kind: athlete
+  label: Who is the athlete?
+  required: true
+
+skills_sessions:
+  form: skills
+  position: 1
+  kind: multiple_choice
+  label: Which sessions are you interested in?
+  required: true
+
+skills_hurdles_dates:
+  form: skills
+  position: 2
+  kind: multiple_choice
+  label: Which Saturdays for hurdles?
+  required: true
+  shown_if_option: hurdles
+
+skills_phone:
+  form: skills
+  position: 3
+  kind: phone
+  label: Phone number

@@ -1,0 +1,69 @@
+en:
+  activerecord:
+    models:
+      form_question: "question"
+      form_option: "option"
+    attributes:
+      form:
+        age_year: "Age groups for"
+        closes_at: "Closing date"
+        confirmation_message: "Thank-you message"
+        max_age: "Oldest age group"
+        min_age: "Youngest age group"
+        sign_in_required: "Only for people who are signed in"
+      form_question:
+        help_text: "Help text"
+        kind: "Type"
+        label: "Question"
+        options: "Options"
+        shown_if_option: "Show only if"
+      form_option:
+        max_age: "Oldest age group"
+        min_age: "Youngest age group"
+    errors:
+      messages:
+        less_than_min_age: "must be the same as or older than the youngest age group"
+      models:
+        form:
+          attributes:
+            base:
+              no_questions: "Add at least one question before opening the form"
+            closes_at:
+              in_the_past: "must be in the future to open the form"
+        form_question:
+          attributes:
+            kind:
+              one_athlete: "can only be Athlete for one question on a form"
+            options:
+              blank: "need at least one choice"
+            shown_if_option:
+              not_earlier: "must be an option of an earlier question"
+  form_question_kinds:
+    short_text: "Short answer"
+    long_text: "Long answer"
+    phone: "Phone number"
+    single_choice: "Pick one"
+    multiple_choice: "Tick any"
+    athlete: "Athlete"
+  admin:
+    forms:
+      create:
+        notice: "Added %{title}"
+      update:
+        notice: "Updated %{title}"
+      destroy:
+        notice: "Deleted %{title}"
+      openings:
+        create:
+          notice: "The form is open"
+        destroy:
+          notice: "The form is closed"
+      questions:
+        create:
+          notice: "Added the question"
+        update:
+          notice: "Updated the question"
+        destroy:
+          notice: "Removed the question"
+        move:
+          not_moved: "That would ask a question before the one it depends on"

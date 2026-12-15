@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -174,6 +174,49 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_150000) do
     t.datetime "updated_at", null: false
     t.text "value"
     t.index ["feature_key", "key", "value"], name: "index_flipper_gates_on_feature_key_and_key_and_value", unique: true
+  end
+
+  create_table "form_options", force: :cascade do |t|
+    t.integer "form_question_id", null: false
+    t.integer "position", default: 0, null: false
+    t.string "label", limit: 256, null: false
+    t.integer "min_age"
+    t.integer "max_age"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["form_question_id"], name: "index_form_options_on_form_question_id"
+  end
+
+  create_table "form_questions", force: :cascade do |t|
+    t.integer "form_id", null: false
+    t.integer "position", default: 0, null: false
+    t.string "kind", null: false
+    t.string "label", limit: 512, null: false
+    t.text "help_text"
+    t.boolean "required", default: false, null: false
+    t.integer "shown_if_option_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["form_id"], name: "index_form_questions_on_form_id"
+    t.index ["shown_if_option_id"], name: "index_form_questions_on_shown_if_option_id"
+  end
+
+  create_table "forms", force: :cascade do |t|
+    t.string "title", limit: 256, null: false
+    t.string "slug", null: false
+    t.text "confirmation_message"
+    t.string "status", default: "draft", null: false
+    t.datetime "closes_at"
+    t.datetime "closed_at"
+    t.boolean "sign_in_required", default: false, null: false
+    t.integer "age_year", null: false
+    t.integer "min_age"
+    t.integer "max_age"
+    t.integer "created_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_by_id"], name: "index_forms_on_created_by_id"
+    t.index ["slug"], name: "index_forms_on_slug", unique: true
   end
 
   create_table "friendly_id_slugs", force: :cascade do |t|
@@ -348,6 +391,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_150000) do
   add_foreign_key "entry_lines", "payments"
   add_foreign_key "entry_lines", "people"
   add_foreign_key "entry_lines", "users", column: "confirmed_by_id"
+  add_foreign_key "form_options", "form_questions"
+  add_foreign_key "form_questions", "form_options", column: "shown_if_option_id"
+  add_foreign_key "form_questions", "forms"
+  add_foreign_key "forms", "users", column: "created_by_id"
   add_foreign_key "memberships", "people"
   add_foreign_key "memberships", "teams"
   add_foreign_key "payments", "entries"

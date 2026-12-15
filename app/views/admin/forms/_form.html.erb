@@ -1,0 +1,68 @@
+<%= form_with model: [:admin, form] do |f| %>
+  <%- if form.errors.any? %>
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        <%- form.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <%- end %>
+      </ul>
+    </div>
+  <%- end %>
+
+  <div class="mb-3">
+    <%= f.label :title, class: "form-label" %>
+    <%= f.text_field :title, required: true, autofocus: true, class: "form-control",
+                             placeholder: "January skills training: registration of interest" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :description, class: "form-label" %>
+    <%= rich_text_editor(f, :description) %>
+    <div class="form-text">Shown above the questions</div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :confirmation_message, class: "form-label" %>
+    <%= f.text_area :confirmation_message, rows: 3, class: "form-control",
+                                           placeholder: "Thanks! We'll be in touch with more details soon." %>
+    <div class="form-text">Shown once someone has sent the form</div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= f.label :closes_at, class: "form-label" %>
+      <%= f.datetime_local_field :closes_at, class: "form-control" %>
+      <div class="form-text">Leave blank to keep it open until you close it</div>
+    </div>
+    <div class="col-md-6 mb-3 d-flex align-items-center">
+      <div class="form-check">
+        <%= f.check_box :sign_in_required, class: "form-check-input" %>
+        <%= f.label :sign_in_required, class: "form-check-label" %>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="h5 mt-3">Ages</h2>
+  <p class="form-text">
+    Age groups go by the athlete's age on 31 December, like competitions. Only used if the form asks
+    who the athlete is.
+  </p>
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <%= f.label :age_year, class: "form-label" %>
+      <%= f.number_field :age_year, min: 2000, max: 2100, required: true, class: "form-control" %>
+    </div>
+    <div class="col-md-4 mb-3">
+      <%= f.label :min_age, class: "form-label" %>
+      <%= f.select :min_age, AgeLimits::AGE_GROUPS, { include_blank: "Any" }, class: "form-select" %>
+    </div>
+    <div class="col-md-4 mb-3">
+      <%= f.label :max_age, class: "form-label" %>
+      <%= f.select :max_age, AgeLimits::AGE_GROUPS, { include_blank: "Any" }, class: "form-select" %>
+    </div>
+  </div>
+
+  <hr>
+
+  <%= f.submit "Save", class: "btn btn-primary" %>
+<% end %>
