@@ -90,6 +90,21 @@ class FormsControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  test "open forms can be shown on the home page" do
+    get root_path
+    assert_select ".card-title", { text: "January skills training", count: 0 }
+
+    closes_at = 1.week.from_now.change(hour: 23, min: 59)
+    @form.update!(on_home_page: true, closes_at:)
+    get root_path
+    assert_select ".card-title a[href='#{form_path(@form)}']", "January skills training"
+    assert_select ".card-text", "Open until #{I18n.l(closes_at, format: :long)}."
+
+    @form.close_responses
+    get root_path
+    assert_select ".card-title", { text: "January skills training", count: 0 }
+  end
+
   test "there are no forms without the flag" do
     Flipper.disable("forms")
 

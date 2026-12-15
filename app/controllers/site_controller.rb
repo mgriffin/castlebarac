@@ -12,5 +12,6 @@ class SiteController < ApplicationController
                     else
                       Competition.none
                     end
+    @forms = Castlebarac.forms?(current_user) ? Form.accepting_responses.where(on_home_page: true) : Form.none
   end
 end

@@ -10,6 +10,7 @@ en:
         confirmation_message: "Thank-you message"
         max_age: "Oldest age group"
         min_age: "Youngest age group"
+        on_home_page: "Show it on the home page while it's open"
         sign_in_required: "Only for people who are signed in"
       form_question:
         help_text: "Help text"

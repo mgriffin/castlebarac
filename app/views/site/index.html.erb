@@ -12,6 +12,17 @@
       </div>
     </article>
   <%- end %>
+  <%- @forms.each do |form| %>
+    <article class="card mb-3 competition-card">
+      <div class="card-body">
+        <h2 class="card-title"><%= link_to form.title, form_path(form) %></h2>
+        <%- if form.closes_at %>
+          <p class="card-text">Open until <strong><%= l form.closes_at, format: :long %></strong>.</p>
+        <%- end %>
+        <%= link_to "Fill in the form", form_path(form), class: "btn btn-primary" %>
+      </div>
+    </article>
+  <%- end %>
   <article class="card mb-3">
     <div class="card-body">
       <span class="card-text">

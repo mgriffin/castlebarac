@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_140000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -241,6 +241,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
     t.integer "created_by_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "on_home_page", default: false, null: false
     t.index ["created_by_id"], name: "index_forms_on_created_by_id"
     t.index ["slug"], name: "index_forms_on_slug", unique: true
   end
