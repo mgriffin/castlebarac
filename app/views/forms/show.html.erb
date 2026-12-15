@@ -1,0 +1,51 @@
+<%- content_for :title, @form.title %>
+<div class="content club-form">
+  <%- unless @form.accepting_responses? %>
+    <div class="alert alert-warning">This form isn't open, so only staff can see it. Answers can't be sent.</div>
+  <%- end %>
+
+  <h1><%= @form.title %></h1>
+  <%- if @form.description.present? %>
+    <div class="club-form__description"><%= @form.description %></div>
+  <%- end %>
+
+  <%- if @form.sign_in_required? && !user_signed_in? %>
+    <p class="auth-note">
+      <%= link_to "Log in", new_user_session_path %> or <%= link_to "create an account", new_user_registration_path %>
+      to fill in this form.
+    </p>
+  <%- else %>
+    <%= form_with model: @response, url: form_responses_path(@form),
+                  data: { controller: "form-logic", form_logic_age_year_value: @form.age_year } do |f| %>
+      <%- if @response.problems.any? %>
+        <div class="alert alert-danger">Some answers need another look. They're marked below.</div>
+      <%- end %>
+      <%- if @response.errors[:email].any? %>
+        <div class="alert alert-danger">The email address <%= @response.errors[:email].to_sentence %>.</div>
+      <%- end %>
+
+      <%- @form.questions.each do |question| %>
+        <%= render "forms/question", question:, response: @response, people: @people %>
+      <%- end %>
+
+      <fieldset class="club-form__question">
+        <%= f.label :email, "Your email address", class: "form-label club-form__label" %>
+        <%= f.email_field :email, required: true, autocomplete: "email", class: "form-control",
+                                  placeholder: "person@example.com" %>
+        <div class="form-text">So the club can get back to you</div>
+      </fieldset>
+
+      <%# Hidden from people. Bots fill it in, and get turned away. %>
+      <div class="club-form__extra" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="club-form__privacy">
+        Your answers go to the club's coaches and committee, and are deleted three months after the form closes.
+      </p>
+
+      <%= f.submit "Send", class: "btn btn-primary", disabled: !@form.accepting_responses? %>
+    <% end %>
+  <%- end %>
+</div>

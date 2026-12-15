@@ -19,7 +19,7 @@ class AuthorizationTest < ActionDispatch::IntegrationTest
 
   def public_pages
     [root_path, events_path, event_path(@event), rss_path, training_times_path, training_little_athletics_path,
-     competition_path(competitions(:connacht))]
+     competition_path(competitions(:connacht)), form_path(forms(:skills)), thanks_form_path(forms(:skills))]
   end
 
   def staff_pages

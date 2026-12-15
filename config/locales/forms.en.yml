@@ -38,6 +38,10 @@ en:
               blank: "need at least one choice"
             shown_if_option:
               not_earlier: "must be an option of an earlier question"
+        form_response:
+          attributes:
+            base:
+              answers: "Some answers need another look"
   form_question_kinds:
     short_text: "Short answer"
     long_text: "Long answer"

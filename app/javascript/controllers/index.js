@@ -19,3 +19,6 @@ application.register("results-filter", ResultsFilterController)
 
 import EventConfirmationController from "./event_confirmation_controller"
 application.register("event-confirmation", EventConfirmationController)
+
+import FormLogicController from "./form_logic_controller"
+application.register("form-logic", FormLogicController)

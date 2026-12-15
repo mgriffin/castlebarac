@@ -11,6 +11,7 @@ class FormOption < ApplicationRecord
                                  foreign_key: :shown_if_option_id,
                                  dependent: :nullify,
                                  inverse_of: :shown_if_option
+  has_many :answers, class_name: "FormAnswer", dependent: :restrict_with_error, inverse_of: :option
 
   validates :label, presence: true
 

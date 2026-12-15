@@ -1,0 +1,44 @@
+<%- problem = response.problems[question.id] %>
+<%- name = "form_response[answers][#{question.id}]" %>
+<%- given = response.answers_to(question) %>
+<%# Questions that may be hidden are checked when the form is sent instead %>
+<%- required = question.required? && question.shown_if_option_id.nil? %>
+<fieldset class="club-form__question<%= ' club-form__question--problem' if problem %>"
+          <%= tag.attributes(data: { form_logic_target: "question", shown_if: question.shown_if_option_id }) %>>
+  <legend class="form-label club-form__label">
+    <%= question.label %><%= tag.span(" *", class: "club-form__required", title: "Needs an answer") if question.required? %>
+  </legend>
+  <%- if question.help_text.present? %>
+    <div class="form-text mt-0 mb-2"><%= question.help_text %></div>
+  <%- end %>
+
+  <%- case question.kind %>
+  <%- when "athlete" %>
+    <%= render "forms/athlete", question:, response:, people: %>
+  <%- when "single_choice", "multiple_choice" %>
+    <%- multiple = question.multiple_choice? %>
+    <%- question.options.each do |option| %>
+      <%- id = "option_#{option.id}" %>
+      <div class="form-check" <%= tag.attributes(data: { form_logic_target: "option", min_age: option.min_age, max_age: option.max_age }) %>>
+        <%= tag.input(type: multiple ? "checkbox" : "radio", name: multiple ? "#{name}[]" : name, value: option.id, id:,
+                      checked: given.any? { it.option == option }, class: "form-check-input",
+                      data: { action: "form-logic#update" }) %>
+        <label class="form-check-label" for="<%= id %>">
+          <%= option.label %>
+          <%= tag.span(option.age_limits_label, class: "club-form__ages") if option.age_limited? %>
+        </label>
+      </div>
+    <%- end %>
+  <%- when "long_text" %>
+    <%= text_area_tag name, given.first&.value, rows: 4, class: "form-control", required:,
+                      aria: { label: question.label } %>
+  <%- when "phone" %>
+    <%= telephone_field_tag name, given.first&.value, class: "form-control", autocomplete: "tel",
+                            required:, aria: { label: question.label } %>
+  <%- else %>
+    <%= text_field_tag name, given.first&.value, class: "form-control", required:,
+                       aria: { label: question.label } %>
+  <%- end %>
+
+  <%= tag.div(problem, class: "club-form__problem") if problem %>
+</fieldset>

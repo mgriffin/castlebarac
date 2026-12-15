@@ -11,6 +11,7 @@ class FormQuestion < ApplicationRecord
            class_name: "FormOption",
            dependent: :destroy,
            inverse_of: :question
+  has_many :answers, class_name: "FormAnswer", dependent: :restrict_with_error, inverse_of: :question
 
   # Moving questions about isn't worth posting
   self.site_activity_ignored_fields += %w[position]

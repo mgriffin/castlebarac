@@ -11,6 +11,9 @@ class Form < ApplicationRecord
   enum :status, { draft: "draft", open: "open", closed: "closed" }, prefix: :responses, default: "draft"
 
   belongs_to :created_by, class_name: "User", optional: true
+  # Before the questions, whose answers would otherwise stop them going.
+  # The database deletes the answers with them.
+  has_many :responses, class_name: "FormResponse", dependent: :delete_all, inverse_of: :form
   has_many :questions, -> { order(:position, :id) },
            class_name: "FormQuestion",
            dependent: :destroy,
@@ -45,6 +48,15 @@ class Form < ApplicationRecord
   # their age group
   def age_for(birth_year)
     age_year - birth_year if birth_year
+  end
+
+  # e.g. "U12"
+  def age_group_for(birth_year)
+    AgeLimits.age_group_name(age_for(birth_year)) if birth_year
+  end
+
+  def confirmation_text
+    confirmation_message.presence || "Thanks, your answers have been sent."
   end
 
   def athlete_question

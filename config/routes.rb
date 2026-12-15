@@ -48,6 +48,13 @@ Rails.application.routes.draw do
     end
   end
 
+  constraints forms do
+    resources :forms, only: :show do
+      get :thanks, on: :member
+      resources :responses, only: :create, module: :forms
+    end
+  end
+
   resources :time_trials, only: %i[index show new create update] do
     resources :tt_times, only: :new, module: :time_trials
   end

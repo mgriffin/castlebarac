@@ -1,0 +1,8 @@
+<%- content_for :title, @form.title %>
+<div class="content club-form">
+  <h1><%= @form.title %></h1>
+  <div class="auth-note mb-3">
+    <%= simple_format(@form.confirmation_text) %>
+  </div>
+  <p><%= link_to "← Back to the home page", root_path %></p>
+</div>

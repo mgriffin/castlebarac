@@ -1,0 +1,41 @@
+<%- name = "form_response[athlete]" %>
+<%- typed = response.typed_athlete %>
+<%- someone_else = response.person.nil? && typed.values.any?(&:present?) %>
+<%- if people.any? %>
+  <%- people.each do |person| %>
+    <div class="form-check">
+      <%= radio_button_tag "#{name}[person_id]", person.id, response.person == person,
+                           id: "athlete_#{person.id}", class: "form-check-input",
+                           data: { birth_year: person.birth_year, action: "form-logic#update" } %>
+      <label class="form-check-label" for="athlete_<%= person.id %>">
+        <%= person.fullname %>
+        <%- if person.birth_year %>
+          <span class="club-form__ages"><%= @form.age_group_for(person.birth_year) %> in <%= @form.age_year %></span>
+        <%- end %>
+      </label>
+    </div>
+  <%- end %>
+  <div class="form-check">
+    <%= radio_button_tag "#{name}[person_id]", "", someone_else, id: "athlete_someone_else",
+                         class: "form-check-input", data: { action: "form-logic#update" } %>
+    <label class="form-check-label" for="athlete_someone_else">Someone else</label>
+  </div>
+<%- end %>
+<div class="row g-2 mt-1" data-form-logic-target="typedAthlete">
+  <div class="col-sm-5">
+    <%= label_tag "athlete_firstname", "First name", class: "form-label small mb-1" %>
+    <%= text_field_tag "#{name}[firstname]", typed[:firstname],
+                       id: "athlete_firstname", class: "form-control", autocomplete: "off" %>
+  </div>
+  <div class="col-sm-4">
+    <%= label_tag "athlete_surname", "Surname", class: "form-label small mb-1" %>
+    <%= text_field_tag "#{name}[surname]", typed[:surname],
+                       id: "athlete_surname", class: "form-control", autocomplete: "off" %>
+  </div>
+  <div class="col-sm-3">
+    <%= label_tag "athlete_birth_year", "Year of birth", class: "form-label small mb-1" %>
+    <%= number_field_tag "#{name}[birth_year]", typed[:birth_year],
+                         id: "athlete_birth_year", class: "form-control", min: 1940, max: Date.current.year,
+                         placeholder: "2015", data: { action: "form-logic#update" } %>
+  </div>
+</div>

@@ -28,10 +28,7 @@ module CompetitionEntry
 
   # The user and their children, offered first when choosing who to enter
   def linked_people
-    person = current_user.person
-    return [] if person.nil?
-
-    [person, *person.children.order(:firstname)]
+    current_user.self_and_children
   end
 
   def set_athlete
