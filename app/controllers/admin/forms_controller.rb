@@ -7,7 +7,8 @@ module Admin
     before_action :set_form, only: %i[show edit update destroy]
 
     def index
-      @forms = Form.order(created_at: :desc)
+      @forms = Form.includes(created_by: :person).left_joins(:responses).group(:id)
+                   .select("forms.*, COUNT(form_responses.id) AS responses_count").order(created_at: :desc)
       authorize [:admin, @forms]
     end
 

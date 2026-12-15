@@ -18,6 +18,15 @@
                                                                        form_class: "d-inline" %>
       <%- end %>
     </dd>
+    <dt class="col-sm-4">Responses</dt>
+    <dd class="col-sm-8">
+      <%= link_to pluralize(@form.responses.count, "response"), admin_form_responses_path(@form) %>
+      <%- if @form.responses_deleted_on %>
+        <span class="small text-body-secondary">· deleted on <%= l @form.responses_deleted_on, format: :long %></span>
+      <%- end %>
+    </dd>
+    <dt class="col-sm-4">Link to share</dt>
+    <dd class="col-sm-8"><%= link_to form_url(@form), form_path(@form) %></dd>
     <dt class="col-sm-4">Who can fill it in</dt>
     <dd class="col-sm-8"><%= @form.sign_in_required? ? "People who are signed in" : "Anyone" %></dd>
     <dt class="col-sm-4">Age groups</dt>

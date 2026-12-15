@@ -14,6 +14,7 @@
           <tr>
             <th scope="col">Form</th>
             <th scope="col">Made by</th>
+            <th scope="col">Responses</th>
             <th scope="col">Status</th>
           </tr>
         </thead>
@@ -22,6 +23,7 @@
             <tr>
               <td><%= link_to form.title, admin_form_path(form) %></td>
               <td><%= form.created_by&.name || "–" %></td>
+              <td><%= link_to form.responses_count, admin_form_responses_path(form) %></td>
               <td><%= render "status", form: %></td>
             </tr>
           <%- end %>
