@@ -1,0 +1,18 @@
+<h1><%= @form.title %></h1>
+
+<%= simple_format(@form.confirmation_text) %>
+
+<p>This is a copy of what you sent.</p>
+
+<dl>
+  <%- if @response.athlete_name %>
+    <dt><strong>Athlete</strong></dt>
+    <dd><%= @response.athlete_label %></dd>
+  <%- end %>
+  <%- @questions.each do |question| %>
+    <%- answer = @response.answer_text(question) %>
+    <%- next if answer.empty? %>
+    <dt><strong><%= question.label %></strong></dt>
+    <dd><%= answer %></dd>
+  <%- end %>
+</dl>

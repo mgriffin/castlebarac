@@ -12,5 +12,6 @@ module Admin
     def close_responses? = staff?
     def responses? = staff?
     def destroy_response? = staff?
+    def copy? = staff?
   end
 end

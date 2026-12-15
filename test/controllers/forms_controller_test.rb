@@ -24,10 +24,13 @@ class FormsControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-min-age='11']", 1
     assert_select "#athlete_firstname"
 
+    to_the_parent = ->(params) { params[:response].email == "parent@example.com" }
     assert_difference -> { @form.responses.count } do
-      post form_responses_path(@form), params: { form_response: {
-        email: "parent@example.com", athlete: { firstname: "Jane", surname: "Murphy", birth_year: "2015" }, answers:
-      } }
+      assert_enqueued_email_with FormMailer, :confirmation, params: to_the_parent do
+        post form_responses_path(@form), params: { form_response: {
+          email: "parent@example.com", athlete: { firstname: "Jane", surname: "Murphy", birth_year: "2015" }, answers:
+        } }
+      end
     end
     assert_redirected_to thanks_form_path(@form)
 
@@ -88,6 +91,21 @@ class FormsControllerTest < ActionDispatch::IntegrationTest
 
     post form_responses_path(forms(:draft)), params: { form_response: { email: "coach@acme.fake" } }
     assert_response :not_found
+  end
+
+  test "open forms can be shown on the home page" do
+    get root_path
+    assert_select ".card-title", { text: "January skills training", count: 0 }
+
+    closes_at = 1.week.from_now.change(hour: 23, min: 59)
+    @form.update!(on_home_page: true, closes_at:)
+    get root_path
+    assert_select ".card-title a[href='#{form_path(@form)}']", "January skills training"
+    assert_select ".card-text", "Open until #{I18n.l(closes_at, format: :long)}."
+
+    @form.close_responses
+    get root_path
+    assert_select ".card-title", { text: "January skills training", count: 0 }
   end
 
   test "there are no forms without the flag" do

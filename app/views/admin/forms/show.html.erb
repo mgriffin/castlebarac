@@ -2,7 +2,11 @@
 <div class="content">
   <div class="d-flex align-items-center justify-content-between mb-3">
     <h1 class="h3 mb-0"><%= @form.title %></h1>
-    <%= link_to "Edit", edit_admin_form_path(@form), class: "btn btn-sm btn-outline-secondary" %>
+    <div class="d-flex gap-2">
+      <%= button_to "Copy", admin_form_copy_path(@form), class: "btn btn-sm btn-outline-secondary",
+                                                         title: "Start a new form from this one" %>
+      <%= link_to "Edit", edit_admin_form_path(@form), class: "btn btn-sm btn-outline-secondary" %>
+    </div>
   </div>
 
   <dl class="row">

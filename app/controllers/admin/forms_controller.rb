@@ -64,7 +64,7 @@ module Admin
     end
 
     def form_params
-      params.expect(form: %i[title description confirmation_message closes_at sign_in_required
+      params.expect(form: %i[title description confirmation_message closes_at sign_in_required on_home_page
                              age_year min_age max_age])
     end
   end

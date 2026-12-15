@@ -34,10 +34,14 @@
       <%= f.datetime_local_field :closes_at, class: "form-control" %>
       <div class="form-text">Leave blank to keep it open until you close it</div>
     </div>
-    <div class="col-md-6 mb-3 d-flex align-items-center">
+    <div class="col-md-6 mb-3 d-flex flex-column justify-content-center gap-2">
       <div class="form-check">
         <%= f.check_box :sign_in_required, class: "form-check-input" %>
         <%= f.label :sign_in_required, class: "form-check-label" %>
+      </div>
+      <div class="form-check">
+        <%= f.check_box :on_home_page, class: "form-check-input" %>
+        <%= f.label :on_home_page, class: "form-check-label" %>
       </div>
     </div>
   </div>

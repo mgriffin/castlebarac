@@ -83,6 +83,23 @@ class FormTest < ActiveSupport::TestCase
     assert_equal "club-trip", form.slug
   end
 
+  test "copies a form as a new draft, with its questions and their show ifs" do
+    form = forms(:skills)
+    form.update!(description: "<p>Four Saturdays in January</p>", on_home_page: true)
+
+    copy = form.copy(created_by: users(:secretary))
+
+    assert_equal "January skills training (copy)", copy.title
+    assert copy.responses_draft?
+    assert_equal [users(:secretary), 2027, 10, true],
+                 [copy.created_by, copy.age_year, copy.min_age, copy.on_home_page]
+    assert_match "Four Saturdays in January", copy.description.to_plain_text
+    assert_equal form.questions.map(&:label), copy.questions.map(&:label)
+    assert_equal [11, nil], copy.questions.second.options.map(&:min_age)
+    assert_equal copy.questions.second.options.first, copy.questions.third.shown_if_option
+    assert_equal 4, form.questions.reload.size
+  end
+
   test "moves questions" do
     form = forms(:skills)
 

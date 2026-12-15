@@ -1,0 +1,17 @@
+<%= @form.title %>
+<%= "=" * @form.title.length %>
+
+<%= @form.confirmation_text %>
+
+This is a copy of what you sent.
+<%- if @response.athlete_name %>
+
+Athlete: <%= @response.athlete_label %>
+<%- end %>
+<%- @questions.each do |question| %>
+<%- answer = @response.answer_text(question) %>
+<%- next if answer.empty? %>
+
+<%= question.label %>
+<%= answer %>
+<%- end %>
