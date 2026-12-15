@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -176,6 +176,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.index ["feature_key", "key", "value"], name: "index_flipper_gates_on_feature_key_and_key_and_value", unique: true
   end
 
+  create_table "form_answers", force: :cascade do |t|
+    t.integer "form_response_id", null: false
+    t.integer "form_question_id", null: false
+    t.integer "form_option_id"
+    t.text "value"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["form_option_id"], name: "index_form_answers_on_form_option_id"
+    t.index ["form_question_id"], name: "index_form_answers_on_form_question_id"
+    t.index ["form_response_id"], name: "index_form_answers_on_form_response_id"
+  end
+
   create_table "form_options", force: :cascade do |t|
     t.integer "form_question_id", null: false
     t.integer "position", default: 0, null: false
@@ -199,6 +211,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.datetime "updated_at", null: false
     t.index ["form_id"], name: "index_form_questions_on_form_id"
     t.index ["shown_if_option_id"], name: "index_form_questions_on_shown_if_option_id"
+  end
+
+  create_table "form_responses", force: :cascade do |t|
+    t.integer "form_id", null: false
+    t.integer "user_id"
+    t.integer "person_id"
+    t.string "email", null: false
+    t.string "athlete_name", limit: 512
+    t.integer "athlete_birth_year"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["form_id"], name: "index_form_responses_on_form_id"
+    t.index ["person_id"], name: "index_form_responses_on_person_id"
+    t.index ["user_id"], name: "index_form_responses_on_user_id"
   end
 
   create_table "forms", force: :cascade do |t|
@@ -391,9 +417,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
   add_foreign_key "entry_lines", "payments"
   add_foreign_key "entry_lines", "people"
   add_foreign_key "entry_lines", "users", column: "confirmed_by_id"
+  add_foreign_key "form_answers", "form_options"
+  add_foreign_key "form_answers", "form_questions"
+  add_foreign_key "form_answers", "form_responses", on_delete: :cascade
   add_foreign_key "form_options", "form_questions"
   add_foreign_key "form_questions", "form_options", column: "shown_if_option_id"
   add_foreign_key "form_questions", "forms"
+  add_foreign_key "form_responses", "forms"
+  add_foreign_key "form_responses", "people"
+  add_foreign_key "form_responses", "users"
   add_foreign_key "forms", "users", column: "created_by_id"
   add_foreign_key "memberships", "people"
   add_foreign_key "memberships", "teams"

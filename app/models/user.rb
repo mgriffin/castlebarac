@@ -60,6 +60,11 @@ class User < ApplicationRecord
     super
   end
 
+  # Their own person and their children, e.g. to pick who to enter
+  def self_and_children
+    person ? [person, *person.children.order(:firstname)] : []
+  end
+
   def flipper_id
     person&.slug
   end

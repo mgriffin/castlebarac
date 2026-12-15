@@ -1086,3 +1086,51 @@ abbr.person-results__pb {
     color: var(--soft-text-color);
   }
 }
+
+/* A form that staff built, being filled in */
+.club-form {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+.club-form__description {
+  margin-bottom: 1.5rem;
+}
+.club-form__question {
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+}
+.club-form__question--problem {
+  border-color: var(--bs-danger-border-subtle);
+  background-color: var(--bs-danger-bg-subtle);
+}
+.club-form__label {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.club-form__required {
+  color: var(--background-color);
+}
+.club-form__ages {
+  margin-left: 0.25rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background-color: var(--club-tint);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.club-form__problem {
+  margin-top: 0.5rem;
+  color: var(--bs-danger-text-emphasis);
+  font-weight: 600;
+}
+.club-form__extra {
+  position: absolute;
+  left: -10000px;
+}
+.club-form__privacy {
+  color: var(--muted-text-color);
+  font-size: 0.875rem;
+}

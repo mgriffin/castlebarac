@@ -12,6 +12,7 @@ module Competitor
 
   # Years of birth that look right, e.g. 2015, for SQL
   BIRTH_YEAR_GLOB = "[12][0-9][0-9][0-9]"
+  BIRTH_YEAR = /\A(19|20)\d\d\z/
 
   included do
     has_many :entry_lines, dependent: :restrict_with_error
@@ -28,13 +29,13 @@ module Competitor
     # When admins edit someone, these can be left blank
     with_options on: :birth_year do
       validates :gender, inclusion: { in: GENDERS }, allow_nil: true
-      validates :year, format: { with: /\A(19|20)\d\d\z/ }, allow_nil: true
+      validates :year, format: { with: BIRTH_YEAR }, allow_nil: true
     end
 
     # Asked for the first time someone is entered into a competition
     with_options on: :entry_details do
       validates :gender, inclusion: { in: GENDERS }
-      validates :year, format: { with: /\A(19|20)\d\d\z/ }
+      validates :year, format: { with: BIRTH_YEAR }
     end
   end
 
