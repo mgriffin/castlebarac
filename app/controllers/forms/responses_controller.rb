@@ -18,6 +18,7 @@ module Forms
                         people: @people)
 
       if @response.save
+        FormMailer.with(response: @response).confirmation.deliver_later
         redirect_to thanks_form_path(@form)
       else
         render "forms/show", status: :unprocessable_content

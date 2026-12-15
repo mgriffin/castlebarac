@@ -24,10 +24,13 @@ class FormsControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-min-age='11']", 1
     assert_select "#athlete_firstname"
 
+    to_the_parent = ->(params) { params[:response].email == "parent@example.com" }
     assert_difference -> { @form.responses.count } do
-      post form_responses_path(@form), params: { form_response: {
-        email: "parent@example.com", athlete: { firstname: "Jane", surname: "Murphy", birth_year: "2015" }, answers:
-      } }
+      assert_enqueued_email_with FormMailer, :confirmation, params: to_the_parent do
+        post form_responses_path(@form), params: { form_response: {
+          email: "parent@example.com", athlete: { firstname: "Jane", surname: "Murphy", birth_year: "2015" }, answers:
+        } }
+      end
     end
     assert_redirected_to thanks_form_path(@form)
 

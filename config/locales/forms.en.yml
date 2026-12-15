@@ -43,6 +43,9 @@ en:
           attributes:
             base:
               answers: "Some answers need another look"
+  form_mailer:
+    confirmation:
+      subject: "Your answers to %{title}"
   form_question_kinds:
     short_text: "Short answer"
     long_text: "Long answer"
