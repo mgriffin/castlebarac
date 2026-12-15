@@ -37,7 +37,8 @@ class AuthorizationTest < ActionDispatch::IntegrationTest
      new_admin_person_merge_path(people(:snori), into_id: people(:gabby).id),
      admin_forms_path, new_admin_form_path, admin_form_path(forms(:skills)), edit_admin_form_path(forms(:skills)),
      new_admin_form_question_path(forms(:skills)),
-     edit_admin_form_question_path(forms(:skills), form_questions(:skills_sessions))]
+     edit_admin_form_question_path(forms(:skills), form_questions(:skills_sessions)),
+     admin_form_responses_path(forms(:skills)), admin_form_responses_path(forms(:skills), format: :csv)]
   end
 
   test "admins can open every page" do

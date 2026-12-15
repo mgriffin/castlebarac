@@ -51,7 +51,11 @@ class FormResponse < ApplicationRecord
 
   # The answers given to a question, as text or ticked options
   def answers_to(question)
-    answers.select { it.question == question }
+    answers.select { it.form_question_id == question.id }
+  end
+
+  def answer_text(question)
+    answers_to(question).map(&:value).join(", ")
   end
 
   def options_for(question)

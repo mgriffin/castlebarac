@@ -1134,3 +1134,19 @@ abbr.person-results__pb {
   color: var(--muted-text-color);
   font-size: 0.875rem;
 }
+
+/* How many ticked each option, above a form's responses */
+.form-totals {
+  height: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background-color: var(--club-tint);
+
+  .table {
+    --bs-table-bg: transparent;
+  }
+}
+/* When it was sent and who it's for, on one line each */
+.form-responses td:nth-child(-n + 2) {
+  white-space: nowrap;
+}

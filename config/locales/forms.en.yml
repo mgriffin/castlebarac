@@ -62,6 +62,9 @@ en:
           notice: "The form is open"
         destroy:
           notice: "The form is closed"
+      responses:
+        destroy:
+          notice: "Deleted the response from %{email}"
       questions:
         create:
           notice: "Added the question"

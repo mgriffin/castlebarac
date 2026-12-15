@@ -10,5 +10,7 @@ module Admin
     def destroy? = staff?
     def open_responses? = staff?
     def close_responses? = staff?
+    def responses? = staff?
+    def destroy_response? = staff?
   end
 end

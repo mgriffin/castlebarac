@@ -1,0 +1,87 @@
+<%- content_for :title, "Responses to #{@form.title}" %>
+<div class="content">
+  <p class="small mb-1"><%= link_to "← #{@form.title}", admin_form_path(@form) %></p>
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Responses</h1>
+    <%- if @responses.any? %>
+      <%= link_to "Download CSV", admin_form_responses_path(@form, format: :csv), class: "btn btn-sm btn-outline-primary" %>
+    <%- end %>
+  </div>
+
+  <%- if @form.responses_deleted_on %>
+    <p class="text-body-secondary">
+      These will be deleted on <%= l @form.responses_deleted_on, format: :long %>, three months after the form closed.
+    </p>
+  <%- end %>
+
+  <%- if @responses.empty? %>
+    <p>Nobody has filled in this form yet.</p>
+  <%- else %>
+    <p><%= pluralize @responses.size, "response" %></p>
+
+    <%- choices = @questions.select(&:choice?) %>
+    <%- if choices.any? %>
+      <div class="row g-3 mb-4">
+        <%- choices.each do |question| %>
+          <div class="col-md-6">
+            <div class="form-totals">
+              <h2 class="h6"><%= question.label %></h2>
+              <table class="table table-sm mb-0">
+                <tbody>
+                  <%- question.options.each do |option| %>
+                    <tr>
+                      <td><%= option.label %></td>
+                      <td class="text-end"><%= @option_counts.fetch(option.id, 0) %></td>
+                    </tr>
+                  <%- end %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        <%- end %>
+      </div>
+    <%- end %>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-top admin-table form-responses">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">Sent</th>
+            <%- if @athlete_question %>
+              <th scope="col">Athlete</th>
+            <%- end %>
+            <th scope="col">Email</th>
+            <%- @questions.each do |question| %>
+              <th scope="col"><%= question.label %></th>
+            <%- end %>
+            <th scope="col"><span class="visually-hidden">Delete</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <%- @responses.each do |response| %>
+            <tr>
+              <td><%= l response.created_at, format: :short %></td>
+              <%- if @athlete_question %>
+                <td>
+                  <%= response.person ? link_to(response.athlete_name, person_path(response.person)) : response.athlete_name %>
+                  <%- if response.athlete_age_group %>
+                    <div class="small text-body-secondary"><%= response.athlete_age_group %></div>
+                  <%- end %>
+                </td>
+              <%- end %>
+              <td><%= mail_to response.email %></td>
+              <%- @questions.each do |question| %>
+                <td><%= response.answer_text(question) %></td>
+              <%- end %>
+              <td>
+                <%= button_to "Delete", admin_form_response_path(@form, response), method: :delete,
+                              class: "btn btn-sm btn-outline-danger",
+                              data: { turbo_confirm: "Delete the response from #{response.email}?" } %>
+              </td>
+            </tr>
+          <%- end %>
+        </tbody>
+      </table>
+    </div>
+  <%- end %>
+</div>

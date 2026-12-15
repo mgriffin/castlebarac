@@ -8,6 +8,10 @@ class Form < ApplicationRecord
 
   friendly_id :title, use: :slugged
 
+  # Responses hold children's names and parents' contact details, so they
+  # go this long after the form closes
+  RESPONSES_KEPT_FOR = 3.months
+
   enum :status, { draft: "draft", open: "open", closed: "closed" }, prefix: :responses, default: "draft"
 
   belongs_to :created_by, class_name: "User", optional: true
@@ -26,6 +30,11 @@ class Form < ApplicationRecord
     responses_open.where(closes_at: nil).or(responses_open.where(arel_table[:closes_at].gt(Time.current)))
   }
 
+  # Closed long enough ago that the responses should go
+  scope :with_expired_responses, lambda {
+    where("COALESCE(forms.closed_at, forms.closes_at) < ?", RESPONSES_KEPT_FOR.ago)
+  }
+
   validates :title, presence: true
   validates :age_year, numericality: { only_integer: true, in: 2000..2100 }
 
@@ -42,6 +51,25 @@ class Form < ApplicationRecord
 
   def accepting_responses?(at = Time.current)
     responses_open? && (closes_at.nil? || at < closes_at)
+  end
+
+  # When it stopped taking responses, if it has
+  def ended_at
+    closed_at || (closes_at if closes_at&.past?)
+  end
+
+  def responses_deleted_on
+    (ended_at + RESPONSES_KEPT_FOR).to_date if ended_at
+  end
+
+  # Returns how many there were. The database deletes their answers.
+  def delete_responses
+    responses.delete_all
+  end
+
+  # How many times each option was ticked, by option ID
+  def option_counts
+    FormAnswer.where(response: responses).where.not(form_option_id: nil).group(:form_option_id).count
   end
 
   # The athlete's age on 31 December of the form's year, which decides

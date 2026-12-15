@@ -117,6 +117,7 @@ Rails.application.routes.draw do
       resources :forms do
         scope module: :forms do
           resource :opening, only: %i[create destroy]
+          resources :responses, only: %i[index destroy]
           resources :questions, only: %i[new create edit update destroy] do
             patch :move, on: :member
           end
