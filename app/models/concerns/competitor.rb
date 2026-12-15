@@ -52,8 +52,7 @@ module Competitor
   def age_group(on: Date.current)
     return if birth_year.nil?
 
-    age = age_on(on)
-    age >= SENIOR_AGE ? "Senior" : "U#{age + 1}"
+    AgeLimits.age_group_name(age_on(on))
   end
 
   def entry_details_complete?

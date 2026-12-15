@@ -1,0 +1,7 @@
+<%- if form.accepting_responses? %>
+  <span class="badge text-bg-success"><%= form.closes_at ? "Open until #{l form.closes_at, format: :short}" : "Open" %></span>
+<%- elsif !form.responses_draft? %>
+  <span class="badge text-bg-secondary">Closed</span>
+<%- else %>
+  <span class="badge text-bg-light">Not open yet</span>
+<%- end %>

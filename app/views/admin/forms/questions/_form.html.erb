@@ -1,0 +1,81 @@
+<%= form_with model: question, scope: :form_question,
+              url: question.persisted? ? admin_form_question_path(form, question) : admin_form_questions_path(form),
+              data: { controller: "nested-fields" } do |f| %>
+  <%- if question.errors.any? %>
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        <%- question.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <%- end %>
+      </ul>
+    </div>
+  <%- end %>
+
+  <div class="mb-3">
+    <%= f.label :label, class: "form-label" %>
+    <%= f.text_field :label, required: true, autofocus: true, class: "form-control",
+                             placeholder: "Which sessions are you interested in?" %>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= f.label :kind, class: "form-label" %>
+      <%= f.select :kind, FormQuestion::KINDS.map { [t(it, scope: :form_question_kinds), it] }, {},
+                   class: "form-select" %>
+      <div class="form-text">
+        Athlete asks who the form is for: signed-in parents pick themselves or a child, and anyone else
+        gives a name and year of birth. It's needed for age limits.
+      </div>
+    </div>
+    <div class="col-md-6 mb-3 d-flex align-items-center">
+      <div class="form-check">
+        <%= f.check_box :required, class: "form-check-input" %>
+        <%= f.label :required, "An answer is needed", class: "form-check-label" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :help_text, class: "form-label" %>
+    <%= f.text_area :help_text, rows: 2, class: "form-control" %>
+  </div>
+
+  <%- earlier = question.earlier_options %>
+  <%- if earlier.any? %>
+    <div class="mb-3">
+      <%= f.label :shown_if_option_id, "Show only if this was ticked", class: "form-label" %>
+      <%= f.select :shown_if_option_id,
+                   grouped_options_for_select(earlier.group_by(&:question).map { |q, opts| [q.label, opts.map { [it.label, it.id] }] },
+                                              question.shown_if_option_id),
+                   { include_blank: "Always ask this question" }, class: "form-select" %>
+    </div>
+  <%- end %>
+
+  <h2 class="h5 mt-4">Options</h2>
+  <p class="form-text">
+    For "Pick one" and "Tick any" questions. Age groups hide an option from athletes outside them.
+  </p>
+
+  <div data-nested-fields-target="fields">
+    <%= f.fields_for :options do |option_form| %>
+      <%= render "option_fields", form: option_form %>
+    <%- end %>
+  </div>
+
+  <div class="mb-3">
+    <%= button_tag "Add an option", type: :button, data: { action: "nested-fields#append" },
+                                    class: "btn btn-secondary" %>
+    <template data-nested-fields-target="template">
+      <%= fields_for "form_question[options_attributes][]", FormOption.new, index: "__INDEX__" do |option_form| %>
+        <%= render "option_fields", form: option_form %>
+      <%- end %>
+    </template>
+  </div>
+
+  <hr>
+
+  <div class="d-flex gap-2">
+    <%= f.submit "Save", class: "btn btn-primary" %>
+    <%= link_to "Cancel", admin_form_path(form), class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

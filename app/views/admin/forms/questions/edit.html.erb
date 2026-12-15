@@ -1,0 +1,9 @@
+<%- content_for :title, "Edit question" %>
+<div class="content">
+  <p class="small mb-1"><%= link_to "← #{@form.title}", admin_form_path(@form) %></p>
+  <h1 class="h3">Edit question</h1>
+  <%= render "form", form: @form, question: @question %>
+  <hr>
+  <%= button_to "Remove this question", admin_form_question_path(@form, @question), method: :delete,
+                class: "btn btn-sm btn-outline-danger", data: { turbo_confirm: "Remove this question?" } %>
+</div>

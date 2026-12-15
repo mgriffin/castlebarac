@@ -1,0 +1,14 @@
+skills:
+  title: January skills training
+  slug: january-skills-training
+  status: open
+  age_year: 2027
+  min_age: 10
+  created_by: coach
+  confirmation_message: Thanks! We'll be in touch.
+
+draft:
+  title: Kit order
+  slug: kit-order
+  age_year: 2026
+  created_by: secretary

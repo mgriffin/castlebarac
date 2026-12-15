@@ -3,6 +3,8 @@
 Rails.application.routes.draw do
   # Competition pages don't exist unless the comp-entries flag is on
   competition_entries = ->(request) { Castlebarac.competition_entries?(request.env["warden"].user) }
+  # Nor do forms unless the forms flag is on
+  forms = ->(request) { Castlebarac.forms?(request.env["warden"].user) }
 
   devise_for :users
   root "site#index"
@@ -101,6 +103,16 @@ Rails.application.routes.draw do
           resource :opening, only: %i[create destroy]
           resources :entries, only: :index
           resources :entry_lines, only: :destroy
+        end
+      end
+    end
+    constraints forms do
+      resources :forms do
+        scope module: :forms do
+          resource :opening, only: %i[create destroy]
+          resources :questions, only: %i[new create edit update destroy] do
+            patch :move, on: :member
+          end
         end
       end
     end

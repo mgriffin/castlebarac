@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class CompetitionEvent < ApplicationRecord
+  include AgeLimits
+
   GENDERS = Competitor::GENDERS
 
   # Hurdles, throws and jumps that need a club coach's OK, going by the name
@@ -11,8 +13,6 @@ class CompetitionEvent < ApplicationRecord
 
   validates :name, presence: true
   validates :gender, inclusion: { in: GENDERS }, allow_blank: true
-  validates :min_age, :max_age, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
-  validate :age_range_in_order
 
   before_validation :ages_from_age_group
   before_validation { self.gender = gender.presence }
@@ -59,11 +59,5 @@ class CompetitionEvent < ApplicationRecord
     return unless under
 
     self.min_age = self.max_age = under.to_i - 1
-  end
-
-  def age_range_in_order
-    return if min_age.blank? || max_age.blank? || min_age <= max_age
-
-    errors.add(:max_age, :less_than_min_age)
   end
 end

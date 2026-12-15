@@ -9,6 +9,7 @@ require "test_helper"
 class AuthorizationTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
   include CompetitionEntriesFlag
+  include FormsFlag
 
   setup do
     @event = events(:first)
@@ -33,7 +34,10 @@ class AuthorizationTest < ActionDispatch::IntegrationTest
      admin_user_path(users(:bugs)), admin_person_claims_path, admin_child_claims_path,
      admin_competitions_path, admin_competition_path(competitions(:connacht)), new_admin_competition_path,
      edit_admin_competition_path(competitions(:connacht)), admin_competition_entries_path(competitions(:connacht)),
-     new_admin_person_merge_path(people(:snori), into_id: people(:gabby).id)]
+     new_admin_person_merge_path(people(:snori), into_id: people(:gabby).id),
+     admin_forms_path, new_admin_form_path, admin_form_path(forms(:skills)), edit_admin_form_path(forms(:skills)),
+     new_admin_form_question_path(forms(:skills)),
+     edit_admin_form_question_path(forms(:skills), form_questions(:skills_sessions))]
   end
 
   test "admins can open every page" do

@@ -54,6 +54,12 @@ module Castlebarac
     Flipper.enabled?("comp-entries", user)
   end
 
+  # Forms that staff build and anyone can fill in. Turn on for individual
+  # users in Flipper to try them out before opening them to everyone.
+  def self.forms?(user = nil)
+    Flipper.enabled?("forms", user)
+  end
+
   # The Lexxy rich text editor, being tried out in place of rhino-editor.
   # Turn on for individual users in Flipper.
   def self.lexxy?(user = nil)

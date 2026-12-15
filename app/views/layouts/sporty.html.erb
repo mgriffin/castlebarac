@@ -45,6 +45,9 @@
               <%- if Castlebarac.competition_entries?(current_user) && policy([:admin, Competition]).index? %>
                 <%= link_to "Manage competitions", admin_competitions_path, class: "nav-link" %>
               <%- end %>
+              <%- if Castlebarac.forms?(current_user) && policy([:admin, Form]).index? %>
+                <%= link_to "Forms", admin_forms_path, class: "nav-link" %>
+              <%- end %>
               <%- if policy([:admin, ClubMembership]).index? %>
                 <%= link_to "Members", admin_members_path, class: "nav-link" %>
               <%- end %>
