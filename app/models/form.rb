@@ -53,6 +53,19 @@ class Form < ApplicationRecord
     responses_open? && (closes_at.nil? || at < closes_at)
   end
 
+  # A new draft with the same settings and questions, e.g. for next year's
+  # version of a form
+  def copy(created_by:)
+    transaction do
+      copy = Form.create!(
+        attributes.slice(*%w[confirmation_message sign_in_required age_year min_age max_age on_home_page])
+                  .merge(title: "#{title} (copy)", description: description&.body, created_by:)
+      )
+      copy_questions_to(copy)
+      copy
+    end
+  end
+
   # When it stopped taking responses, if it has
   def ended_at
     closed_at || (closes_at if closes_at&.past?)
@@ -109,6 +122,21 @@ class Form < ApplicationRecord
 
     transaction do
       order.each_with_index { |moved, position| moved.update!(position:) if moved.position != position }
+    end
+  end
+
+  private
+
+  def copy_questions_to(copy)
+    copied_options = {}
+    # Not find_each, which would lose the order
+    questions.includes(:options).each do |question| # rubocop:disable Rails/FindEach
+      new_question = copy.questions.build(question.attributes.slice(*%w[kind label help_text required]))
+      new_question.shown_if_option = copied_options[question.shown_if_option_id]
+      question.options.each do |option|
+        copied_options[option.id] = new_question.options.build(option.attributes.slice(*%w[label min_age max_age]))
+      end
+      new_question.save!
     end
   end
 end

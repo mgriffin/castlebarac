@@ -84,6 +84,18 @@ module Admin
       assert_not FormQuestion.exists?(phone.id)
     end
 
+    test "staff can copy a form to start a new one" do
+      sign_in users(:coach)
+
+      assert_difference -> { Form.count } do
+        post admin_form_copy_path(@form)
+      end
+
+      copy = Form.order(:id).last
+      assert_redirected_to edit_admin_form_path(copy)
+      assert_equal 4, copy.questions.count
+    end
+
     test "forms can be closed and deleted" do
       sign_in users(:coach)
 

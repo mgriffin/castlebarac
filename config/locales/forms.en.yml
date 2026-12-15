@@ -63,6 +63,9 @@ en:
           notice: "The form is open"
         destroy:
           notice: "The form is closed"
+      copies:
+        create:
+          notice: "Copied %{title}. Change what's different, then open it."
       responses:
         destroy:
           notice: "Deleted the response from %{email}"
