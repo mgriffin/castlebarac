@@ -41,6 +41,15 @@ module Backup
       perform(Net::HTTP::Delete.new(uri(path), headers))
     end
 
+    def download(path, to)
+      connect do |http|
+        http.request(Net::HTTP::Get.new(uri(path), headers)) do |response|
+          check(response, "GET", path)
+          File.open(to, "wb") { |file| response.read_body { file.write(it) } }
+        end
+      end
+    end
+
     # Deletes all but the newest few backups in a folder, and returns the
     # names of the ones deleted
     def prune(folder, keep:)

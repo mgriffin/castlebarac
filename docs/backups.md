@@ -40,3 +40,34 @@ The code is plain Ruby in `lib/backup/` and doesn't load Rails, so backups keep 
    ```
    15 3 * * * -ns /var/castlebarac/current/bin/backup
    ```
+
+## Restoring
+
+`bin/restore-backup` downloads a backup, decrypts it, unpacks it into an empty folder and checks the database. It reads the same settings as `bin/backup`, so on a laptop set them as environment variables (only the `BUNNY_` ones are needed), or point `BACKUP_ENV_FILE` at a file.
+
+```sh
+bin/restore-backup --list
+bin/restore-backup --key path/to/backup.key                     # the newest daily backup
+bin/restore-backup --key path/to/backup.key --into tmp/restored weekly/castlebarac-20261227T0315.tar.gz.age
+```
+
+The folder it unpacks into has `REVISION` and a `storage/` folder with `production.sqlite3` and the uploads.
+
+### Trying a backup in development
+
+Do this every few months, so a lost key or a broken backup turns up before it's needed:
+
+1. `bin/restore-backup --key … --into tmp/restored`
+2. Move `storage/` aside, put `tmp/restored/storage` in its place, and rename `production.sqlite3` to `development.sqlite3`.
+3. `bin/rails db:migrate`, start the app, and check that posts, people and images look right.
+4. Put the old `storage/` back.
+
+### Restoring production
+
+1. Unpack the backup on the server: `bin/restore-backup --key … --into /var/castlebarac/shared/restored`. Copy the key there only for this, and delete it afterwards.
+2. `doas rcctl stop castlebarac`
+3. Move `/var/castlebarac/shared/storage` aside as `storage.broken`. Don't delete it.
+4. Move `restored/storage` to `/var/castlebarac/shared/storage`, and move `production_queue.sqlite3` back into it from `storage.broken`.
+5. Make sure the files belong to the app's user and have mode 600.
+6. From `/var/castlebarac/current`, run `RAILS_ENV=production bin/rails db:migrate:status`. If the backup is from before the release's migrations, run `RAILS_ENV=production bin/rails db:migrate`.
+7. `doas rcctl start castlebarac`, check the site, then delete `storage.broken` once you're sure.

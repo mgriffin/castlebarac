@@ -59,4 +59,14 @@ class BackupStorageTest < ActiveSupport::TestCase
     error = assert_raises(Backup::Error) { @storage.list("daily") }
     assert_equal "bunny.net said 401 to GET /#{ZONE}/daily/", error.message
   end
+
+  test "downloads to a file" do
+    stub_request(:get, zone_url("daily/#{backup_name(29)}")).to_return(body: "encrypted")
+
+    Dir.mktmpdir do |dir|
+      @storage.download("daily/#{backup_name(29)}", File.join(dir, "backup"))
+
+      assert_equal "encrypted", File.read(File.join(dir, "backup"))
+    end
+  end
 end
