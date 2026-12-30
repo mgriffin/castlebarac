@@ -1,0 +1,32 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Downloads a backup from bunny.net, decrypts it and unpacks it into an empty
+# folder, then checks the database. See docs/backups.md.
+#
+#   bin/restore-backup --list
+#   bin/restore-backup --key ~/castlebarac-backup.key [--into DIR] [NAME]
+
+require "optparse"
+require_relative "../lib/backup/backup"
+
+options = { key: ENV.fetch("AGE_IDENTITY", nil), into: "tmp/restore-#{Time.now.getlocal.strftime('%Y%m%dT%H%M%S')}" }
+parser = OptionParser.new do |opts|
+  opts.banner = "Usage: bin/restore-backup [--list] [--key FILE] [--into DIR] [folder/name or name]"
+  opts.on("--list", "List the backups") { options[:list] = true }
+  opts.on("--key FILE", "The age private key (or set AGE_IDENTITY)") { options[:key] = it }
+  opts.on("--into DIR", "An empty folder to unpack into (default #{options[:into]})") { options[:into] = it }
+end
+parser.parse!
+
+begin
+  restore = Backup::Restore.new(config: Backup::Config.load, identity: options[:key].to_s, into: options[:into])
+  if options[:list]
+    puts restore.available
+  else
+    into = restore.call(ARGV.first)
+    puts "Unpacked into #{into}. The database checks out. Revision: #{File.read(File.join(into, 'REVISION')).strip}"
+  end
+rescue Backup::Error => e
+  abort "Couldn't restore: #{e.message}"
+end

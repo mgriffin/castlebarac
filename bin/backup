@@ -1,0 +1,11 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Backs up the database and uploads to bunny.net, encrypted. cron runs it
+# every night on the server, without Rails. See docs/backups.md.
+
+require_relative "../lib/backup/backup"
+
+app = File.expand_path("..", __dir__)
+config = Backup::Config.load
+exit Backup::Nightly.new(config:, app:).call ? 0 : 1
