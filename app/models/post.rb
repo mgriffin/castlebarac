@@ -22,6 +22,11 @@ class Post < ApplicationRecord
                .downcase
   end
 
+  # The post's first image, for its news card
+  def first_image
+    content.embeds.find(&:image?)
+  end
+
   def to_param
     url
   end

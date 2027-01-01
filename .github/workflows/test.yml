@@ -9,8 +9,8 @@ jobs:
         with:
           ruby-version: '3.4.12'
       - run: bundle install
-      # For the backup tests
-      - run: sudo apt-get install --yes age sqlite3
+      # age and sqlite3 for the backup tests, libvips for image thumbnails
+      - run: sudo apt-get install --yes age libvips-tools sqlite3
       - name: Run tests
         env:
           RAILS_ENV: test
