@@ -33,9 +33,21 @@
   </article>
   <%- @posts.each do |post| %>
     <article class="news-card">
-      <time class="news-card__date" datetime="<%= post.created_at.to_date.iso8601 %>"><%= l post.created_at.to_date, format: :day_month_year %></time>
-      <h2 class="news-card__title"><%= link_to post.title, post_path(post) %></h2>
-      <p class="news-card__text"><%= post.content.to_plain_text.truncate(150) %></p>
+      <div class="news-card__body">
+        <div class="news-card__summary">
+          <time class="news-card__date" datetime="<%= post.created_at.to_date.iso8601 %>"><%= l post.created_at.to_date, format: :day_month_year %></time>
+          <h2 class="news-card__title"><%= link_to post.title, post_path(post) %></h2>
+          <p class="news-card__text"><%= post.content.to_plain_text.truncate(150) %></p>
+        </div>
+        <%- if (image = post.first_image) %>
+          <%# The title already links to the post, so the picture is kept out of the tab order and screen readers.
+              216px is twice the largest size it's shown at, for sharp screens. The proxy URL is cached for good,
+              where the default redirect expires after five minutes. %>
+          <%= link_to post_path(post), class: "news-card__image", tabindex: -1, aria: { hidden: true } do %>
+            <%= image_tag rails_storage_proxy_path(image.variant(resize_to_fill: [216, 216], format: :webp)), alt: "", loading: "lazy" %>
+          <%- end %>
+        <%- end %>
+      </div>
       <footer class="news-card__footer">
         <span class="news-card__comments"><%= news_comment_count(post) %></span>
         <%= link_to "Read more →", post_path(post), class: "news-card__more" %>

@@ -73,6 +73,29 @@ class SiteControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "shows a post's first image beside its text" do
+    photo = ActiveStorage::Blob.create_and_upload!(io: Rails.public_path.join("icon.png").open, filename: "race.png",
+                                                   content_type: "image/png")
+    attachment = %(<action-text-attachment sgid="#{photo.attachable_sgid}"></action-text-attachment>)
+    posts(:one).update!(content: "<p>Great day out</p>#{attachment}")
+
+    get root_url
+
+    thumbnail = css_select(".news-card__image[href='#{post_path(posts(:one))}'][tabindex='-1'] img[alt='']").sole
+
+    get thumbnail["src"]
+    assert_response :success
+    assert_equal "image/webp", response.media_type
+    image = Vips::Image.new_from_buffer(response.body, "")
+    assert_equal [216, 216], [image.width, image.height]
+  end
+
+  test "has no image for a post without one" do
+    get root_url
+
+    assert_select ".news-card__image", count: 0
+  end
+
   test "only counts a post's comments for people who can see them" do
     posts(:one).comments.create!(user: users(:gabby), body: "Well done all")
 
